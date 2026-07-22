@@ -30,6 +30,14 @@ pnpm docs:dev         # 高级组件文档站
 pnpm build            # 类型检查 + 文档站 + 两个应用的生产构建
 ```
 
+## 文档站部署
+
+仓库通过 GitHub Actions 将 VitePress 文档部署到 GitHub Pages。每次向 `main` 分支推送代码时会自动构建并发布，也可以在 Actions 页面手动运行 `Deploy documentation to GitHub Pages` 工作流。
+
+首次使用时，请在仓库的 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。部署完成后，文档地址为：
+
+<https://jhinzhou.github.io/Polaris-Design/>
+
 ## 核心原则
 
 1. 组件 CSS **只允许**使用 `var(--polaris-*)` 令牌，禁止写死颜色/尺寸。

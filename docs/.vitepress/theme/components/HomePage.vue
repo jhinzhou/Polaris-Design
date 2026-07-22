@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { withBase } from 'vitepress'
 import { Alert, Badge, Button, Card, Checkbox, Input, Progress, Select, Switch, Table, Tabs } from '@polaris/ui'
 
 const email = ref('design@polaris.dev')
@@ -30,8 +31,8 @@ const tableRows = [
         <h1>一套完整、可靠的<br /><em>基础组件库</em></h1>
         <p>77 个 Vue 3 基础组件，复杂交互基于 Reka UI。shadcn 风格、统一 Design Token、完整类型与无障碍支持。</p>
         <div class="pl-home-actions">
-          <a class="pl-home-button pl-home-button--primary" href="/guide/">开始使用 <span>→</span></a>
-          <a class="pl-home-button" href="/components/">浏览 77 个组件</a>
+          <a class="pl-home-button pl-home-button--primary" :href="withBase('/guide/')">开始使用 <span>→</span></a>
+          <a class="pl-home-button" :href="withBase('/components/')">浏览 77 个组件</a>
         </div>
         <div class="pl-home-proof">
           <span><strong>77</strong> Components</span>
@@ -106,6 +107,6 @@ const tableRows = [
       <div class="pl-home-table"><Table :columns="tableColumns" :data="tableRows"><template #cell-status><Badge variant="success">Stable</Badge></template><template #cell-coverage="{ value }"><strong>{{ value }}</strong></template></Table></div>
     </section>
 
-    <section class="pl-home-cta"><span>准备好构建一致的产品了吗？</span><h2>从基础组件开始</h2><div><a class="pl-home-button pl-home-button--inverse" href="/components/">查看组件目录</a><a class="pl-home-button pl-home-button--ghost" href="/ai/">阅读 AI 契约</a></div></section>
+    <section class="pl-home-cta"><span>准备好构建一致的产品了吗？</span><h2>从基础组件开始</h2><div><a class="pl-home-button pl-home-button--inverse" :href="withBase('/components/')">查看组件目录</a><a class="pl-home-button pl-home-button--ghost" :href="withBase('/ai/')">阅读 AI 契约</a></div></section>
   </main>
 </template>
