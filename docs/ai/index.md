@@ -13,7 +13,7 @@ Polaris 对基础组件与业务组件采用两层契约：
 | --- | --- |
 | [`/llms.txt`](/llms.txt) | 最短接入指引与稳定资源入口 |
 | [`/ai/base-components.json`](/ai/base-components.json) | 77 个基础组件的机器可读清单 |
-| [`/ai/manifests.json`](/ai/manifests.json) | 业务组件 Manifest 索引 |
+| [`/ai/manifests`](/ai/manifests) | 业务组件 Manifest 与组合规则 |
 | `@polaris/ui/manifest` | 运行时 TypeScript 注册表 |
 
 ## 基础组件选择流程

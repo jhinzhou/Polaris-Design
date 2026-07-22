@@ -127,6 +127,7 @@ const enTheme = {
 }
 
 export default defineConfig({
+  base: process.env.DOCS_BASE_PATH || '/',
   titleTemplate: ':title · Polaris Design',
   cleanUrls: true,
   lastUpdated: true,

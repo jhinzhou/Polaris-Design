@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { withBase } from 'vitepress'
 import { Alert, Badge, Button, Card, Checkbox, Input, Progress, Select, Switch, Tabs } from '@polaris/ui'
 
 const email = ref('design@polaris.dev')
@@ -22,8 +23,8 @@ const roles = [
         <h1>A complete, reliable<br /><em>foundation library</em></h1>
         <p>77 Vue 3 components powered by Reka UI primitives. Shadcn-inspired styling, shared Design Tokens, complete types and accessible behavior.</p>
         <div class="pl-home-actions">
-          <a class="pl-home-button pl-home-button--primary" href="/en/guide/">Get started <span>→</span></a>
-          <a class="pl-home-button" href="/en/components/">Browse 77 components</a>
+          <a class="pl-home-button pl-home-button--primary" :href="withBase('/en/guide/')">Get started <span>→</span></a>
+          <a class="pl-home-button" :href="withBase('/en/components/')">Browse 77 components</a>
         </div>
         <div class="pl-home-proof">
           <span><strong>77</strong> Components</span><i />
@@ -80,6 +81,6 @@ const roles = [
       <article class="pl-bento pl-bento--wide"><div class="pl-bento__copy"><div class="pl-bento__meta"><span>04</span><Badge variant="success">AI friendly</Badge></div><h3>Documentation is data</h3><p>Component selection, props, constraints and examples share the same machine-readable manifest.</p></div><div class="pl-manifest-card"><div><span>component</span><strong>"Button"</strong></div><div><span>category</span><strong>"action"</strong></div><div><span>status</span><strong>"stable"</strong></div><div><span>props</span><strong>{ 6 fields }</strong></div></div></article>
     </section>
 
-    <section class="pl-home-cta"><span>Ready to build consistent products?</span><h2>Start with the foundation</h2><div><a class="pl-home-button pl-home-button--inverse" href="/en/components/">View components</a><a class="pl-home-button pl-home-button--ghost" href="/en/ai/">Read the AI contract</a></div></section>
+    <section class="pl-home-cta"><span>Ready to build consistent products?</span><h2>Start with the foundation</h2><div><a class="pl-home-button pl-home-button--inverse" :href="withBase('/en/components/')">View components</a><a class="pl-home-button pl-home-button--ghost" :href="withBase('/en/ai/')">Read the AI contract</a></div></section>
   </main>
 </template>
