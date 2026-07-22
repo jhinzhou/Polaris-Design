@@ -1,0 +1,56 @@
+/**
+ * 静态兜底令牌。运行时 createThemeRuntime 会用 inline style 覆盖 :root。
+ * 这里保证在 JS 执行前 / SSR 场景下组件也有合理默认值。
+ */
+:root {
+  --polaris-color-primary: #18181b;
+  --polaris-color-success: #16a34a;
+  --polaris-color-warning: #d97706;
+  --polaris-color-danger: #dc2626;
+  --polaris-color-info: #52525b;
+  --polaris-color-background: #fafafa;
+  --polaris-color-surface: #ffffff;
+  --polaris-color-text-primary: #09090b;
+  --polaris-color-text-secondary: #71717a;
+  --polaris-color-text-placeholder: #a1a1aa;
+  --polaris-color-border: #e4e4e7;
+
+  --polaris-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --polaris-font-size-base: 14px;
+  --polaris-font-size-sm: 12px;
+  --polaris-font-size-lg: 16px;
+  --polaris-font-weight-normal: 400;
+  --polaris-font-weight-medium: 500;
+  --polaris-font-weight-bold: 600;
+  --polaris-line-height-base: 1.5715;
+
+  --polaris-spacing-xs: 4px;
+  --polaris-spacing-sm: 8px;
+  --polaris-spacing-md: 16px;
+  --polaris-spacing-lg: 24px;
+  --polaris-spacing-xl: 32px;
+
+  --polaris-radius-sm: 5px;
+  --polaris-radius-md: 7px;
+  --polaris-radius-lg: 10px;
+
+  --polaris-button-height: 36px;
+  --polaris-input-height: 36px;
+  --polaris-table-row-height: 44px;
+  --polaris-dialog-radius: 12px;
+}
+
+[data-polaris-theme='dark'], .dark {
+  --polaris-color-primary: #fafafa;
+  --polaris-color-success: #22c55e;
+  --polaris-color-warning: #f59e0b;
+  --polaris-color-danger: #ef4444;
+  --polaris-color-info: #a1a1aa;
+  --polaris-color-background: #09090b;
+  --polaris-color-surface: #18181b;
+  --polaris-color-text-primary: #fafafa;
+  --polaris-color-text-secondary: #a1a1aa;
+  --polaris-color-text-placeholder: #71717a;
+  --polaris-color-border: #27272a;
+}

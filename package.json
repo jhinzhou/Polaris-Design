@@ -1,0 +1,24 @@
+{
+  "name": "polaris-design",
+  "private": true,
+  "version": "0.1.0",
+  "description": "面向人与 AI 的企业前端能力系统：Design Tokens → 基础组件 → 业务组件 → AI Manifest → 页面定义",
+  "type": "module",
+  "scripts": {
+    "dev:studio": "pnpm --filter @polaris/theme-studio dev",
+    "dev:playground": "pnpm --filter @polaris/playground dev",
+    "docs:dev": "pnpm --filter polaris-docs docs:dev",
+    "build": "pnpm typecheck && pnpm --filter polaris-docs docs:build && pnpm --filter @polaris/playground build && pnpm --filter @polaris/theme-studio build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --if-present test"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.7",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.6",
+    "vue": "^3.5.39",
+    "vue-tsc": "^3.3.7"
+  },
+  "packageManager": "pnpm@10.30.2"
+}

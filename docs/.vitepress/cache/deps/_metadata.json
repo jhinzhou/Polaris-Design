@@ -1,0 +1,67 @@
+{
+  "hash": "a1a52a64",
+  "configHash": "f39494ed",
+  "lockfileHash": "6608d88f",
+  "browserHash": "3ba49488",
+  "optimized": {
+    "vue": {
+      "src": "../../../../node_modules/.pnpm/vue@3.5.39_typescript@5.9.3/node_modules/vue/dist/vue.runtime.esm-bundler.js",
+      "file": "vue.js",
+      "fileHash": "053e1387",
+      "needsInterop": false
+    },
+    "vitepress > @vue/devtools-api": {
+      "src": "../../../../node_modules/.pnpm/@vue+devtools-api@7.7.10/node_modules/@vue/devtools-api/dist/index.js",
+      "file": "vitepress___@vue_devtools-api.js",
+      "fileHash": "e60216d1",
+      "needsInterop": false
+    },
+    "vitepress > @vueuse/core": {
+      "src": "../../../../node_modules/.pnpm/@vueuse+core@12.8.2_typescript@5.9.3/node_modules/@vueuse/core/index.mjs",
+      "file": "vitepress___@vueuse_core.js",
+      "fileHash": "243bcbde",
+      "needsInterop": false
+    },
+    "reka-ui": {
+      "src": "../../../../node_modules/.pnpm/reka-ui@2.10.1_vue@3.5.39_typescript@5.9.3_/node_modules/reka-ui/dist/index.js",
+      "file": "reka-ui.js",
+      "fileHash": "306ac325",
+      "needsInterop": false
+    },
+    "@lucide/vue": {
+      "src": "../../../../node_modules/.pnpm/@lucide+vue@1.24.0_vue@3.5.39_typescript@5.9.3_/node_modules/@lucide/vue/dist/esm/lucide-vue.mjs",
+      "file": "@lucide_vue.js",
+      "fileHash": "bb72ee4f",
+      "needsInterop": false
+    },
+    "@internationalized/date": {
+      "src": "../../../../node_modules/.pnpm/@internationalized+date@3.12.2/node_modules/@internationalized/date/dist/index.mjs",
+      "file": "@internationalized_date.js",
+      "fileHash": "d0e85321",
+      "needsInterop": false
+    },
+    "clsx": {
+      "src": "../../../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs",
+      "file": "clsx.js",
+      "fileHash": "0ab309bd",
+      "needsInterop": false
+    },
+    "tailwind-merge": {
+      "src": "../../../../node_modules/.pnpm/tailwind-merge@3.6.0/node_modules/tailwind-merge/dist/bundle-mjs.mjs",
+      "file": "tailwind-merge.js",
+      "fileHash": "bafdf511",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-AKK2REDV": {
+      "file": "chunk-AKK2REDV.js"
+    },
+    "chunk-DA4G6RQJ": {
+      "file": "chunk-DA4G6RQJ.js"
+    },
+    "chunk-OYQD7GAK": {
+      "file": "chunk-OYQD7GAK.js"
+    }
+  }
+}

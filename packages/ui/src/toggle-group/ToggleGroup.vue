@@ -1,0 +1,8 @@
+<script setup lang="ts">
+export interface ToggleGroupItem { value: string; label: string; icon?: unknown; disabled?: boolean }
+const props = withDefaults(defineProps<{ modelValue?: string | string[]; items: ToggleGroupItem[]; multiple?: boolean; disabled?: boolean; readonly?: boolean; size?: 'small' | 'medium' | 'large'; orientation?: 'horizontal' | 'vertical'; ariaLabel?: string }>(), { items: () => [], size: 'medium', orientation: 'horizontal' })
+const emit = defineEmits<{ (e: 'update:modelValue', value: string | string[]): void; (e: 'change', value: string | string[]): void }>()
+function selected(value: string) { return Array.isArray(props.modelValue) ? props.modelValue.includes(value) : props.modelValue === value }
+function choose(value: string) { if (props.disabled || props.readonly) return; let next: string | string[]; if (props.multiple) { const current = Array.isArray(props.modelValue) ? props.modelValue : []; next = current.includes(value) ? current.filter((item) => item !== value) : [...current, value] } else next = value; emit('update:modelValue', next); emit('change', next) }
+</script>
+<template><div class="pl-toggle-group" :class="[`pl-toggle-group--${orientation}`, `pl-toggle-group--${size}`]" role="group" :aria-label="ariaLabel"><button v-for="item in items" :key="item.value" class="pl-toggle" type="button" :disabled="disabled || item.disabled" :aria-readonly="readonly || undefined" :aria-pressed="selected(item.value)" @click="choose(item.value)"><component :is="item.icon" v-if="item.icon" :size="16" /><slot name="item" :item="item" :selected="selected(item.value)"><span>{{ item.label }}</span></slot></button></div></template>

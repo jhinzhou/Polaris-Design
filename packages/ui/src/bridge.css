@@ -1,0 +1,43 @@
+/**
+ * Polaris ← shadcn-vue 令牌桥接。
+ *
+ * shadcn-vue / Tailwind 生态的组件依赖一套约定变量（--primary、--background、
+ * --radius、--ring…）。本文件把这些名字重定向到 Polaris 令牌 var(--polaris-*)，
+ * 于是：直接从 shadcn-vue 粘过来的组件，无需改一行样式即自动吃 Polaris 主题，
+ * 且随主题运行时（明暗 / 密度 / 圆角）实时联动。
+ *
+ * shadcn 颜色变量按其约定为「无 # 的 HSL 通道值」或原始色值；此处采用
+ * 直接色值透传（配合 Tailwind v4 的 hsl(var(--x)) 或直接 var(--x) 均可），
+ * 若接入 Tailwind v3 的 hsl() 包裹模式，改用 --primary-hsl 变量即可。
+ */
+:root {
+  /* 表面与前景 */
+  --background: var(--polaris-color-background);
+  --foreground: var(--polaris-color-text-primary);
+  --card: var(--polaris-color-surface);
+  --card-foreground: var(--polaris-color-text-primary);
+  --popover: var(--polaris-color-surface);
+  --popover-foreground: var(--polaris-color-text-primary);
+
+  /* 主色 / 语义色 */
+  --primary: var(--polaris-color-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--polaris-color-surface);
+  --secondary-foreground: var(--polaris-color-text-primary);
+  --destructive: var(--polaris-color-danger);
+  --destructive-foreground: #ffffff;
+
+  /* 中性 */
+  --muted: var(--polaris-color-background);
+  --muted-foreground: var(--polaris-color-text-secondary);
+  --accent: var(--polaris-color-background);
+  --accent-foreground: var(--polaris-color-text-primary);
+
+  /* 边框 / 输入 / 焦点环 */
+  --border: var(--polaris-color-border);
+  --input: var(--polaris-color-border);
+  --ring: var(--polaris-color-primary);
+
+  /* 圆角：shadcn 用单一 --radius 派生 sm/md/lg，这里对齐 Polaris */
+  --radius: var(--polaris-radius-md);
+}

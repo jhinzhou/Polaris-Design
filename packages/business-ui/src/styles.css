@@ -1,0 +1,4 @@
+/**
+ * @polaris/business-ui 自身样式。业务组件绝大多数复用 @polaris/ui 的样式与令牌，
+ * 仅在确有业务特有布局时才在此追加，且同样只允许使用 var(--polaris-*)。
+ */

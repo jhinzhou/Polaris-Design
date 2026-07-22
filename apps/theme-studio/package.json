@@ -1,0 +1,22 @@
+{
+  "name": "@polaris/theme-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@polaris/tokens": "workspace:*",
+    "@polaris/ui": "workspace:*",
+    "@polaris/business-ui": "workspace:*",
+    "vue": "^3.5.39"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.7",
+    "vite": "^7.3.6",
+    "vue-tsc": "^3.3.7"
+  }
+}

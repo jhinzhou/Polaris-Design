@@ -1,0 +1,7 @@
+export * from './types'
+export { customerSelectorManifest } from '../customer-selector/manifest'
+export { productSelectorManifest } from '../product-selector/manifest'
+export { authorizationStatusManifest } from '../authorization-status/manifest'
+export { permissionButtonManifest } from '../permission/manifest'
+export { componentRegistry, getManifest, listManifests, validateProps } from './registry'
+export type { RegistryEntry } from './registry'

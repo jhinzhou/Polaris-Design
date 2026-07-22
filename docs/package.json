@@ -1,0 +1,22 @@
+{
+  "name": "polaris-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev",
+    "docs:build": "pnpm gen:base && vitepress build",
+    "docs:preview": "vitepress preview",
+    "gen:base": "node scripts/gen-base-docs.mjs",
+    "gen:manifest": "node scripts/gen-manifest.mjs"
+  },
+  "dependencies": {
+    "@polaris/tokens": "workspace:*",
+    "@polaris/ui": "workspace:*",
+    "@polaris/business-ui": "workspace:*",
+    "vue": "^3.5.39"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}

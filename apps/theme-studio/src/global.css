@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; height: 100%; }
+body {
+  font-family: var(--polaris-font-family);
+  color: var(--polaris-color-text-primary);
+  background: var(--polaris-color-background);
+}
+
+/* Studio 布局：左侧编辑器 + 右侧实时预览。仅本页布局，业务组件不含此类样式。 */
+.studio { display: grid; grid-template-columns: 340px 1fr; height: 100vh; }
+.studio__editor { overflow-y: auto; border-right: 1px solid var(--polaris-color-border); background: var(--polaris-color-surface); padding: var(--polaris-spacing-lg); }
+.studio__preview { overflow-y: auto; }
+.editor-group { margin-bottom: var(--polaris-spacing-lg); }
+.editor-group__title { font-size: var(--polaris-font-size-base); font-weight: var(--polaris-font-weight-bold); margin-bottom: var(--polaris-spacing-sm); color: var(--polaris-color-text-primary); }
+.editor-row { display: flex; align-items: center; justify-content: space-between; gap: var(--polaris-spacing-sm); margin-bottom: var(--polaris-spacing-sm); }
+.editor-row__label { font-size: var(--polaris-font-size-sm); color: var(--polaris-color-text-secondary); }
+.editor-row input[type='color'] { width: 40px; height: 28px; padding: 0; border: 1px solid var(--polaris-color-border); border-radius: var(--polaris-radius-sm); background: none; }
+.studio__title { font-size: var(--polaris-font-size-lg); font-weight: var(--polaris-font-weight-bold); margin-bottom: var(--polaris-spacing-md); }
+.studio__toolbar { display: flex; flex-wrap: wrap; gap: var(--polaris-spacing-sm); margin-bottom: var(--polaris-spacing-lg); }

@@ -1,0 +1,24 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "theme-studio",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@polaris/theme-studio", "dev"],
+      "port": 5174
+    },
+    {
+      "name": "playground",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@polaris/playground", "dev"],
+      "port": 5175
+    },
+    {
+      "name": "docs",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "polaris-docs", "docs:dev"],
+      "port": 5173,
+      "autoPort": true
+    }
+  ]
+}

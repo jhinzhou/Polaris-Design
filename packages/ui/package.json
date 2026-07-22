@@ -1,0 +1,65 @@
+{
+  "name": "@polaris/ui",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css",
+    "./manifest": "./src/manifest.ts",
+    "./plugin": "./src/installer.ts",
+    "./resolver": "./src/resolver.ts",
+    "./locale": "./src/locale/index.ts",
+    "./locale/zh-cn": "./src/locale/zh-cn.ts",
+    "./locale/en-us": "./src/locale/en-us.ts",
+    "./config-provider": "./src/config-provider/ConfigProvider.vue",
+    "./button": "./src/button/Button.vue",
+    "./input": "./src/input/Input.vue",
+    "./textarea": "./src/textarea/Textarea.vue",
+    "./select": "./src/select/Select.vue",
+    "./checkbox": "./src/checkbox/Checkbox.vue",
+    "./radio-group": "./src/radio-group/RadioGroup.vue",
+    "./switch": "./src/switch/Switch.vue",
+    "./slider": "./src/slider/Slider.vue",
+    "./form-item": "./src/form/FormItem.vue",
+    "./table": "./src/table/Table.vue",
+    "./dialog": "./src/dialog/Dialog.vue",
+    "./sheet": "./src/sheet/Sheet.vue",
+    "./popover": "./src/popover/Popover.vue",
+    "./tooltip": "./src/tooltip/Tooltip.vue",
+    "./tabs": "./src/tabs/Tabs.vue",
+    "./accordion": "./src/accordion/Accordion.vue",
+    "./card": "./src/card/Card.vue",
+    "./badge": "./src/badge/Badge.vue",
+    "./avatar": "./src/avatar/Avatar.vue",
+    "./pagination": "./src/pagination/Pagination.vue",
+    "./data-entry": "./src/extended/data-entry.ts",
+    "./data-display": "./src/extended/data-display.ts",
+    "./general": "./src/extended/general.ts",
+    "./navigation-feedback": "./src/extended/navigation-feedback.ts"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@internationalized/date": "^3.12.2",
+    "@lucide/vue": "^1.24.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "reka-ui": "^2.10.1",
+    "tailwind-merge": "3.6.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vue/test-utils": "^2.4.11",
+    "vitest": "^4.1.10"
+  }
+}

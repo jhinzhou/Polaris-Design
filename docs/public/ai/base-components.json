@@ -1,0 +1,5520 @@
+{
+  "schemaVersion": "1.0.0",
+  "library": "@polaris/ui",
+  "conventions": {
+    "model": "All controllable inputs use modelValue and update:modelValue.",
+    "inputEvents": "Use input for incremental input and change for committed user changes.",
+    "openState": "All controllable overlays use modelValue, update:modelValue and openChange.",
+    "placement": "Use placement for floating or edge direction; side is a deprecated compatibility alias.",
+    "close": "Use closable and close for dismissible content; removable and remove are deprecated compatibility aliases.",
+    "sizing": "Use size with small, medium or large; the default is medium.",
+    "slots": "Use role-based slot names: title, description, prefix, suffix, action, footer, trigger, item, option, empty and loading.",
+    "styling": "Use semantic variants and design tokens; do not override internal classes.",
+    "imports": "Import public components from '@polaris/ui'.",
+    "composition": "Prefer base components first; use business components only for domain semantics.",
+    "locale": "Built-in component copy comes from ConfigProvider. Use zhCN or enUS; product copy stays in the application i18n layer."
+  },
+  "components": [
+    {
+      "name": "Button",
+      "slug": "button",
+      "title": "按钮",
+      "category": "action",
+      "status": "stable",
+      "since": "0.1.0",
+      "description": "触发即时操作，覆盖主按钮、次按钮、描边、幽灵和危险操作。",
+      "props": {
+        "variant": {
+          "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
+          "default": "'primary'",
+          "description": "视觉层级。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "按钮尺寸。"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "false",
+          "description": "展示加载态并阻止重复点击。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "block": {
+          "type": "boolean",
+          "default": "false",
+          "description": "占满容器宽度。"
+        },
+        "nativeType": {
+          "type": "'button' | 'submit' | 'reset'",
+          "default": "'button'",
+          "description": "原生 button 类型。"
+        },
+        "loadingText": {
+          "type": "string",
+          "description": "加载态文字。"
+        },
+        "shape": {
+          "type": "'default' | 'round' | 'circle'",
+          "default": "'default'",
+          "description": "按钮形状。"
+        },
+        "autofocus": {
+          "type": "boolean",
+          "default": "false",
+          "description": "挂载时自动聚焦。"
+        },
+        "ariaLabel": {
+          "type": "string",
+          "description": "纯图标按钮的可访问名称。"
+        }
+      },
+      "events": {
+        "click": "可用状态下点击时触发，载荷为 MouseEvent。"
+      },
+      "slots": {
+        "default": "按钮内容。",
+        "prefix": "前置图标。",
+        "suffix": "后置图标。"
+      },
+      "usage": {
+        "recommended": [
+          "表单提交",
+          "确认操作",
+          "工具栏动作"
+        ],
+        "avoid": [
+          "用多个 primary 按钮竞争同一视觉层级",
+          "用按钮代替页面导航链接"
+        ]
+      },
+      "accessibility": [
+        "默认 nativeType 为 button，避免表单误提交。",
+        "纯图标按钮必须提供可访问名称。"
+      ],
+      "example": "<Button variant=\"primary\" :loading=\"saving\" @click=\"save\">保存更改</Button>",
+      "tags": [
+        "action",
+        "cta",
+        "submit"
+      ]
+    },
+    {
+      "name": "Toggle",
+      "slug": "toggle",
+      "title": "切换按钮",
+      "category": "action",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "在按下与未按下状态间切换的轻量按钮。",
+      "props": {
+        "modelValue": {
+          "type": "boolean",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "variant": {
+          "type": "'default' | 'outline'",
+          "default": "'default'",
+          "description": "视觉样式。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "控件尺寸。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "ariaLabel": {
+          "type": "string",
+          "description": "纯图标场景的可访问名称。"
+        }
+      },
+      "events": {
+        "update:modelValue": "按下状态变化。",
+        "change": "用户触发变化。"
+      },
+      "slots": {
+        "default": "图标或短文本。"
+      },
+      "usage": {
+        "recommended": [
+          "文本格式工具",
+          "视图开关"
+        ],
+        "avoid": [
+          "代替需要明确标签的 Switch"
+        ]
+      },
+      "accessibility": [
+        "使用 aria-pressed 暴露状态。"
+      ],
+      "example": "<Toggle v-model=\"bold\" aria-label=\"加粗\"><Bold :size=\"16\" /></Toggle>",
+      "tags": [
+        "pressed",
+        "toolbar"
+      ]
+    },
+    {
+      "name": "ToggleGroup",
+      "slug": "toggle-group",
+      "title": "切换按钮组",
+      "category": "action",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "在一组紧凑选项中单选或多选。",
+      "props": {
+        "modelValue": {
+          "type": "string | string[]",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "items": {
+          "type": "ToggleGroupItem[]",
+          "required": true,
+          "description": "选项数据。"
+        },
+        "multiple": {
+          "type": "boolean",
+          "default": "false",
+          "description": "是否允许多选。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态，可聚焦但不可修改。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "orientation": {
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "排列方向。"
+        },
+        "ariaLabel": {
+          "type": "string",
+          "description": "分组可访问名称。"
+        }
+      },
+      "events": {
+        "update:modelValue": "选择变化。",
+        "change": "用户触发选择变化。"
+      },
+      "usage": {
+        "recommended": [
+          "对齐方式",
+          "视图模式",
+          "格式组合"
+        ],
+        "avoid": [
+          "超过 7 个选项",
+          "替代长文本 RadioGroup"
+        ]
+      },
+      "accessibility": [
+        "容器使用 group 语义。"
+      ],
+      "example": "<ToggleGroup v-model=\"view\" :items=\"viewOptions\" />",
+      "tags": [
+        "segmented",
+        "toolbar"
+      ],
+      "slots": {
+        "item": "自定义选项，参数为 item、selected。"
+      }
+    },
+    {
+      "name": "Input",
+      "slug": "input",
+      "title": "输入框",
+      "category": "form",
+      "status": "stable",
+      "since": "0.1.0",
+      "description": "单行文本、密码、数字和邮箱输入。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "type": {
+          "type": "'text' | 'password' | 'number' | 'email' | 'search' | 'tel' | 'url'",
+          "default": "'text'",
+          "description": "原生输入类型。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "空值提示。"
+        },
+        "clearable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "有值时显示清空操作。"
+        },
+        "maxlength": {
+          "type": "number",
+          "description": "最大字符数。"
+        },
+        "showCount": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示字符计数。"
+        },
+        "showPassword": {
+          "type": "boolean",
+          "default": "false",
+          "description": "密码输入显示可见性切换。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "variant": {
+          "type": "'outline' | 'filled' | 'underlined' | 'borderless'",
+          "default": "'outline'",
+          "description": "边框与背景风格。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large' | 'full' | number",
+          "default": "'medium'",
+          "description": "圆角。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "320px",
+          "description": "默认宽度；在 FormItem 内自动占满容器。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态。"
+        },
+        "error": {
+          "type": "string",
+          "description": "非空时进入错误视觉态。"
+        },
+        "minlength": {
+          "type": "number",
+          "description": "最小字符数。"
+        },
+        "formatter": {
+          "type": "(value: string) => string",
+          "description": "非编辑态格式化显示值。"
+        },
+        "parser": {
+          "type": "(value: string) => string",
+          "description": "将输入文本解析为模型值。"
+        },
+        "name": {
+          "type": "string",
+          "description": "原生表单字段名。"
+        },
+        "autocomplete": {
+          "type": "string",
+          "default": "'off'",
+          "description": "原生自动填充策略。"
+        }
+      },
+      "events": {
+        "update:modelValue": "值更新时触发，用于 v-model。",
+        "change": "值发生明确变更时触发。",
+        "focus": "获得焦点时触发。",
+        "blur": "失去焦点时触发。",
+        "input": "每次输入时触发。",
+        "clear": "点击清空操作时触发。",
+        "pressEnter": "按下 Enter 时触发。",
+        "keydown": "按键按下时触发。"
+      },
+      "slots": {
+        "prepend": "输入框外前置内容。",
+        "prefix": "输入框内前缀。",
+        "suffix": "输入框内后缀。",
+        "append": "输入框外后置内容。"
+      },
+      "usage": {
+        "recommended": [
+          "短文本",
+          "搜索关键词",
+          "账号信息"
+        ],
+        "avoid": [
+          "多行内容",
+          "把 placeholder 当成唯一标签"
+        ]
+      },
+      "accessibility": [
+        "配合 FormItem 提供可见标签。"
+      ],
+      "example": "<Input v-model=\"email\" type=\"email\" placeholder=\"name@company.com\" />",
+      "tags": [
+        "text-field",
+        "form"
+      ]
+    },
+    {
+      "name": "Textarea",
+      "slug": "textarea",
+      "title": "多行输入",
+      "category": "form",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "用于备注、描述等多行文本输入。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "rows": {
+          "type": "number",
+          "default": "4",
+          "description": "默认行数。"
+        },
+        "maxlength": {
+          "type": "number",
+          "description": "最大字符数。"
+        },
+        "showCount": {
+          "type": "boolean",
+          "default": "false",
+          "description": "展示字符计数。"
+        },
+        "resize": {
+          "type": "'none' | 'vertical' | 'both'",
+          "default": "'vertical'",
+          "description": "调整尺寸方式。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "空值提示。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "variant": {
+          "type": "'outline' | 'filled' | 'underlined' | 'borderless'",
+          "default": "'outline'",
+          "description": "边框与背景风格。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large' | 'full' | number",
+          "default": "'medium'",
+          "description": "圆角。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "320px",
+          "description": "默认宽度；在 FormItem 内自动占满容器。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态。"
+        },
+        "error": {
+          "type": "string",
+          "description": "非空时进入错误视觉态。"
+        },
+        "clearable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "有值时显示清空操作。"
+        },
+        "minlength": {
+          "type": "number",
+          "description": "最小字符数。"
+        },
+        "autosize": {
+          "type": "boolean | { minRows?: number; maxRows?: number }",
+          "default": "false",
+          "description": "按内容自动调整高度。"
+        },
+        "count": {
+          "type": "(value: string) => number",
+          "description": "自定义字符计数函数。"
+        },
+        "name": {
+          "type": "string",
+          "description": "原生表单字段名。"
+        }
+      },
+      "events": {
+        "update:modelValue": "值更新时触发，用于 v-model。",
+        "change": "值发生明确变更时触发。",
+        "focus": "获得焦点时触发。",
+        "blur": "失去焦点时触发。",
+        "input": "每次输入时触发。",
+        "clear": "点击清空操作时触发。"
+      },
+      "usage": {
+        "recommended": [
+          "备注",
+          "描述",
+          "反馈"
+        ],
+        "avoid": [
+          "富文本内容",
+          "单行短值"
+        ]
+      },
+      "accessibility": [
+        "字符计数不替代显式长度说明。"
+      ],
+      "example": "<Textarea v-model=\"note\" :maxlength=\"200\" show-count placeholder=\"补充说明\" />",
+      "tags": [
+        "multiline",
+        "form"
+      ]
+    },
+    {
+      "name": "Select",
+      "slug": "select",
+      "title": "选择器",
+      "category": "form",
+      "status": "stable",
+      "since": "0.1.0",
+      "description": "支持键盘导航与 typeahead 的单选下拉框。",
+      "props": {
+        "modelValue": {
+          "type": "string | number | null",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "options": {
+          "type": "SelectOption[]",
+          "required": true,
+          "description": "选项数组。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "未选择提示，由业务或国际化层提供。"
+        },
+        "searchable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "允许搜索选项。"
+        },
+        "searchPlaceholder": {
+          "type": "string",
+          "description": "搜索提示。"
+        },
+        "emptyText": {
+          "type": "string",
+          "default": "'暂无数据'",
+          "description": "无选项提示。"
+        },
+        "loadingText": {
+          "type": "string",
+          "description": "加载文案。"
+        },
+        "clearable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "有值时显示清空操作。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "variant": {
+          "type": "'outline' | 'filled' | 'underlined' | 'borderless'",
+          "default": "'outline'",
+          "description": "边框与背景风格。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large' | 'full' | number",
+          "default": "'medium'",
+          "description": "圆角。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "320px",
+          "description": "默认宽度；在 FormItem 内自动占满容器。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态。"
+        },
+        "error": {
+          "type": "string",
+          "description": "错误信息。"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示加载态。"
+        },
+        "filterOption": {
+          "type": "(query, option) => boolean",
+          "description": "自定义过滤逻辑。"
+        }
+      },
+      "events": {
+        "update:modelValue": "值更新时触发，用于 v-model。",
+        "change": "值发生明确变更时触发。",
+        "focus": "获得焦点时触发。",
+        "blur": "失去焦点时触发。",
+        "clear": "清空时触发。",
+        "search": "搜索词变化时触发。",
+        "openChange": "下拉打开状态变化。"
+      },
+      "slots": {
+        "prefix": "触发器前缀。",
+        "suffix": "触发器后缀。",
+        "option": "自定义选项。",
+        "empty": "自定义空状态。",
+        "loading": "自定义加载态。"
+      },
+      "usage": {
+        "recommended": [
+          "2–12 个固定选项",
+          "状态筛选"
+        ],
+        "avoid": [
+          "大量可搜索数据，应使用 Command/业务选择器",
+          "多选场景"
+        ]
+      },
+      "accessibility": [
+        "基于 Reka UI，内置焦点管理和键盘导航。"
+      ],
+      "example": "<Select v-model=\"status\" :options=\"statusOptions\" placeholder=\"选择状态\" />",
+      "tags": [
+        "dropdown",
+        "combobox",
+        "form"
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "slug": "checkbox",
+      "title": "复选框",
+      "category": "form",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "独立布尔选项或多选列表项。",
+      "props": {
+        "modelValue": {
+          "type": "boolean",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "indeterminate": {
+          "type": "boolean",
+          "default": "false",
+          "description": "部分选中状态。"
+        },
+        "label": {
+          "type": "string",
+          "description": "可见标签。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态，可聚焦但不可修改。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "name": {
+          "type": "string",
+          "description": "原生表单字段名。"
+        },
+        "ariaLabel": {
+          "type": "string",
+          "description": "可访问名称。"
+        }
+      },
+      "events": {
+        "update:modelValue": "选中状态变化。",
+        "change": "用户触发变化。"
+      },
+      "slots": {
+        "default": "自定义标签。"
+      },
+      "usage": {
+        "recommended": [
+          "条款确认",
+          "多项选择",
+          "表格全选"
+        ],
+        "avoid": [
+          "互斥选项，应使用 RadioGroup"
+        ]
+      },
+      "accessibility": [
+        "标签与控件自动关联。",
+        "支持 indeterminate 状态。"
+      ],
+      "example": "<Checkbox v-model=\"accepted\" label=\"我已阅读并同意\" />",
+      "tags": [
+        "check",
+        "form"
+      ]
+    },
+    {
+      "name": "RadioGroup",
+      "slug": "radio-group",
+      "title": "单选组",
+      "category": "form",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "展示所有互斥选项，适合数量较少且需要对比的选择。",
+      "props": {
+        "modelValue": {
+          "type": "string | number",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "options": {
+          "type": "SelectOption[]",
+          "required": true,
+          "description": "选项数组。"
+        },
+        "orientation": {
+          "type": "'horizontal' | 'vertical'",
+          "default": "'vertical'",
+          "description": "排列方向。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态，可聚焦但不可修改。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "name": {
+          "type": "string",
+          "description": "原生表单字段名。"
+        },
+        "type": {
+          "type": "'radio' | 'button'",
+          "default": "'radio'",
+          "description": "单选框或分段按钮外观。"
+        }
+      },
+      "events": {
+        "update:modelValue": "选择变化。",
+        "change": "用户触发选择变化。"
+      },
+      "usage": {
+        "recommended": [
+          "2–5 个互斥选项",
+          "套餐或策略对比"
+        ],
+        "avoid": [
+          "选项非常多",
+          "允许多选"
+        ]
+      },
+      "accessibility": [
+        "基于 Reka UI RadioGroup。"
+      ],
+      "example": "<RadioGroup v-model=\"plan\" :options=\"plans\" orientation=\"horizontal\" />",
+      "tags": [
+        "choice",
+        "form"
+      ],
+      "slots": {
+        "option": "自定义选项，参数为 option、selected。"
+      }
+    },
+    {
+      "name": "Switch",
+      "slug": "switch",
+      "title": "开关",
+      "category": "form",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "立即生效的开/关设置。",
+      "props": {
+        "modelValue": {
+          "type": "boolean | string | number",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "activeValue": {
+          "type": "boolean | string | number",
+          "default": "true",
+          "description": "开启时的绑定值。"
+        },
+        "inactiveValue": {
+          "type": "boolean | string | number",
+          "default": "false",
+          "description": "关闭时的绑定值。"
+        },
+        "label": {
+          "type": "string",
+          "description": "设置名称。"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "false",
+          "description": "加载中并阻止切换。"
+        },
+        "checkedColor": {
+          "type": "string",
+          "description": "开启颜色。"
+        },
+        "uncheckedColor": {
+          "type": "string",
+          "description": "关闭颜色。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态，可聚焦但不可修改。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "checkedText": {
+          "type": "string",
+          "description": "开启状态文字。"
+        },
+        "uncheckedText": {
+          "type": "string",
+          "description": "关闭状态文字。"
+        },
+        "ariaLabel": {
+          "type": "string",
+          "description": "可访问名称。"
+        }
+      },
+      "events": {
+        "update:modelValue": "开关状态变化。",
+        "change": "用户触发变化。"
+      },
+      "usage": {
+        "recommended": [
+          "功能启停",
+          "即时偏好设置"
+        ],
+        "avoid": [
+          "需要提交后才生效的确认项"
+        ]
+      },
+      "accessibility": [
+        "标签与 switch 语义自动关联。"
+      ],
+      "example": "<Switch v-model=\"notifications\" label=\"接收通知\" />",
+      "tags": [
+        "boolean",
+        "setting"
+      ]
+    },
+    {
+      "name": "Slider",
+      "slug": "slider",
+      "title": "滑块",
+      "category": "form",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "在连续或分级范围内选择数值。",
+      "props": {
+        "modelValue": {
+          "type": "number | [number, number]",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "min": {
+          "type": "number",
+          "default": "0",
+          "description": "最小值。"
+        },
+        "max": {
+          "type": "number",
+          "default": "100",
+          "description": "最大值。"
+        },
+        "step": {
+          "type": "number",
+          "default": "1",
+          "description": "步进。"
+        },
+        "range": {
+          "type": "boolean",
+          "default": "false",
+          "description": "启用双滑块范围选择。"
+        },
+        "showValue": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示常驻值。"
+        },
+        "showTooltip": {
+          "type": "boolean",
+          "default": "true",
+          "description": "悬浮时显示数值提示。"
+        },
+        "showMarks": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示标记文字。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态，可聚焦但不可修改。"
+        },
+        "vertical": {
+          "type": "boolean",
+          "default": "false",
+          "description": "垂直布局。"
+        },
+        "marks": {
+          "type": "Record<number, string>",
+          "description": "刻度标记。"
+        },
+        "formatValue": {
+          "type": "(value: number) => string",
+          "description": "格式化显示值。"
+        }
+      },
+      "events": {
+        "update:modelValue": "拖动时更新模型。",
+        "change": "提交值时触发。",
+        "input": "拖动时持续触发。"
+      },
+      "usage": {
+        "recommended": [
+          "音量",
+          "透明度",
+          "阈值"
+        ],
+        "avoid": [
+          "要求精确录入的数值"
+        ]
+      },
+      "accessibility": [
+        "暴露当前值和范围。"
+      ],
+      "example": "<Slider v-model=\"volume\" :max=\"100\" :show-tooltip=\"false\" />",
+      "tags": [
+        "range",
+        "number"
+      ]
+    },
+    {
+      "name": "InputOtp",
+      "slug": "input-otp",
+      "title": "验证码输入",
+      "category": "form",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "分格输入一次性验证码，支持整段粘贴。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "length": {
+          "type": "number",
+          "default": "6",
+          "description": "验证码位数。"
+        },
+        "masked": {
+          "type": "boolean",
+          "default": "false",
+          "description": "隐藏输入字符。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态，可聚焦但不可修改。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "pattern": {
+          "type": "RegExp",
+          "default": "/\\d/",
+          "description": "允许输入的字符规则。"
+        },
+        "separator": {
+          "type": "string",
+          "description": "分组分隔符。"
+        },
+        "separatorEvery": {
+          "type": "number",
+          "description": "每多少位插入分隔符。"
+        },
+        "autofocus": {
+          "type": "boolean",
+          "default": "false",
+          "description": "自动聚焦首格。"
+        }
+      },
+      "events": {
+        "update:modelValue": "值变化。",
+        "complete": "填满所有位时触发。",
+        "input": "每次输入时触发。",
+        "change": "完整值提交时触发。",
+        "focus": "输入格获得焦点。",
+        "blur": "输入格失去焦点。"
+      },
+      "usage": {
+        "recommended": [
+          "短信验证码",
+          "动态口令"
+        ],
+        "avoid": [
+          "普通密码",
+          "非数字验证码"
+        ]
+      },
+      "accessibility": [
+        "每一格提供序号标签。",
+        "支持一次性验证码自动填充。"
+      ],
+      "example": "<InputOtp v-model=\"code\" :length=\"6\" @complete=\"verify\" />",
+      "tags": [
+        "otp",
+        "verification"
+      ]
+    },
+    {
+      "name": "FormItem",
+      "slug": "form-item",
+      "title": "表单项",
+      "category": "form",
+      "status": "stable",
+      "since": "0.1.0",
+      "description": "统一组织标签、必填标记、控件与错误信息。",
+      "props": {
+        "label": {
+          "type": "string",
+          "description": "字段标签。"
+        },
+        "required": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示必填标记。"
+        },
+        "error": {
+          "type": "string",
+          "description": "校验错误。"
+        },
+        "help": {
+          "type": "string",
+          "description": "字段帮助信息。"
+        },
+        "extra": {
+          "type": "string",
+          "description": "额外说明。"
+        },
+        "labelFor": {
+          "type": "string",
+          "description": "关联控件 id。"
+        },
+        "labelWidth": {
+          "type": "string | number",
+          "description": "标签宽度。"
+        },
+        "validateStatus": {
+          "type": "'default' | 'success' | 'warning' | 'error' | 'validating'",
+          "description": "校验状态。"
+        }
+      },
+      "slots": {
+        "default": "表单控件。",
+        "label": "自定义标签。",
+        "help": "自定义帮助信息。",
+        "extra": "自定义额外信息。"
+      },
+      "usage": {
+        "recommended": [
+          "所有有标签的表单字段"
+        ],
+        "avoid": [
+          "纯展示内容"
+        ]
+      },
+      "accessibility": [
+        "错误信息紧邻字段展示。"
+      ],
+      "example": "<FormItem label=\"邮箱\" required :error=\"errors.email\"><Input v-model=\"email\" /></FormItem>",
+      "tags": [
+        "label",
+        "validation"
+      ]
+    },
+    {
+      "name": "Badge",
+      "slug": "badge",
+      "title": "徽标",
+      "category": "data-display",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "展示状态、分类或短标签。",
+      "props": {
+        "variant": {
+          "type": "'solid' | 'soft' | 'outline'",
+          "default": "'soft'",
+          "description": "视觉强度。"
+        },
+        "color": {
+          "type": "'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'",
+          "default": "'default'",
+          "description": "语义颜色，与 variant 独立组合。"
+        },
+        "closable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示关闭操作。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        }
+      },
+      "events": {
+        "close": "点击关闭操作时触发。"
+      },
+      "slots": {
+        "default": "短文本。"
+      },
+      "usage": {
+        "recommended": [
+          "状态",
+          "分类",
+          "计数"
+        ],
+        "avoid": [
+          "长句",
+          "代替 Button"
+        ]
+      },
+      "accessibility": [
+        "不要只依赖颜色表达状态。"
+      ],
+      "example": "<Badge variant=\"outline\" color=\"success\">运行中</Badge>",
+      "tags": [
+        "tag",
+        "status"
+      ]
+    },
+    {
+      "name": "Avatar",
+      "slug": "avatar",
+      "title": "头像",
+      "category": "data-display",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "显示人物或实体图像，并提供可靠的文字回退。",
+      "props": {
+        "src": {
+          "type": "string",
+          "description": "图片地址。"
+        },
+        "alt": {
+          "type": "string",
+          "description": "图片替代文本。"
+        },
+        "fallback": {
+          "type": "string",
+          "default": "'?'",
+          "description": "加载失败时显示。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large' | number",
+          "default": "'medium'",
+          "description": "预设或自定义像素尺寸。"
+        },
+        "shape": {
+          "type": "'circle' | 'square'",
+          "default": "'circle'",
+          "description": "形状。"
+        },
+        "fit": {
+          "type": "'cover' | 'contain' | 'fill' | 'scale-down'",
+          "default": "'cover'",
+          "description": "图片适配方式。"
+        }
+      },
+      "usage": {
+        "recommended": [
+          "用户",
+          "团队",
+          "产品图标"
+        ],
+        "avoid": [
+          "无含义的装饰图"
+        ]
+      },
+      "accessibility": [
+        "有意义的图像提供 alt。"
+      ],
+      "example": "<Avatar :src=\"user.avatar\" :fallback=\"user.name.slice(0, 1)\" />",
+      "tags": [
+        "user",
+        "image"
+      ],
+      "events": {
+        "load": "图片加载成功。",
+        "error": "图片加载失败。"
+      },
+      "slots": {
+        "fallback": "图片不可用时的回退内容。"
+      }
+    },
+    {
+      "name": "Card",
+      "slug": "card",
+      "title": "卡片",
+      "category": "layout",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "承载相关信息和操作的基础表面。",
+      "props": {
+        "title": {
+          "type": "string",
+          "description": "卡片标题。"
+        },
+        "description": {
+          "type": "string",
+          "description": "辅助说明。"
+        },
+        "padding": {
+          "type": "'none' | 'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "内边距。"
+        },
+        "hoverable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "启用悬浮反馈。"
+        },
+        "bordered": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示边框。"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示加载占位。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        }
+      },
+      "slots": {
+        "header": "自定义头部。",
+        "default": "主要内容。",
+        "footer": "底部内容。",
+        "cover": "封面媒体。",
+        "loading": "自定义加载态。",
+        "actions": "卡片操作区。"
+      },
+      "usage": {
+        "recommended": [
+          "内容分组",
+          "摘要",
+          "设置项"
+        ],
+        "avoid": [
+          "无限嵌套卡片"
+        ]
+      },
+      "accessibility": [
+        "默认使用 section 语义。"
+      ],
+      "example": "<Card title=\"账户安全\" description=\"最近 30 天没有异常登录\">…</Card>",
+      "tags": [
+        "surface",
+        "container"
+      ]
+    },
+    {
+      "name": "Table",
+      "slug": "table",
+      "title": "表格",
+      "category": "data-display",
+      "status": "stable",
+      "since": "0.1.0",
+      "description": "配置驱动的数据表格，支持排序、选择、固定列、粘性表头和展开行。",
+      "props": {
+        "columns": {
+          "type": "TableColumn[]",
+          "required": true,
+          "description": "列定义，支持宽度、对齐、排序、固定、省略与格式化。"
+        },
+        "data": {
+          "type": "Row[]",
+          "required": true,
+          "description": "行数据。"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "false",
+          "description": "加载态。"
+        },
+        "rowKey": {
+          "type": "keyof Row | (row) => string | number",
+          "description": "稳定行键。"
+        },
+        "emptyText": {
+          "type": "string",
+          "description": "空状态文案，由业务或国际化层提供。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "bordered": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示纵向边框。"
+        },
+        "stripe": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示斑马纹。"
+        },
+        "hoverable": {
+          "type": "boolean",
+          "default": "true",
+          "description": "启用行悬浮反馈。"
+        },
+        "stickyHeader": {
+          "type": "boolean | number",
+          "default": "false",
+          "description": "吸顶表头，可传顶部偏移。"
+        },
+        "maxHeight": {
+          "type": "string | number",
+          "description": "表体最大高度。"
+        },
+        "selectable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "启用行选择。"
+        },
+        "selectedKeys": {
+          "type": "Array<string | number>",
+          "default": "[]",
+          "description": "受控选中行键。"
+        },
+        "expandable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "可展开行。"
+        },
+        "expandedKeys": {
+          "type": "(string | number)[]",
+          "default": "[]",
+          "description": "受控展开行。"
+        },
+        "showHeader": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示表头。"
+        },
+        "rowClass": {
+          "type": "string | ((row, index) => string)",
+          "description": "行类名。"
+        }
+      },
+      "events": {
+        "update:selectedKeys": "选中行键变化。",
+        "selectionChange": "行选择变化，载荷包含 keys 与 rows。",
+        "sortChange": "排序字段与方向变化。",
+        "update:expandedKeys": "展开行变化。",
+        "expandChange": "单行展开状态变化。",
+        "rowClick": "点击行。",
+        "rowDblclick": "双击行。",
+        "cellClick": "点击单元格。"
+      },
+      "slots": {
+        "header-{key}": "自定义列表头。",
+        "cell-{key}": "自定义单元格。",
+        "expand": "展开行内容。",
+        "empty": "自定义空状态。",
+        "loading": "自定义加载态。",
+        "footer": "表格底部。"
+      },
+      "usage": {
+        "recommended": [
+          "结构化数据比较",
+          "管理列表"
+        ],
+        "avoid": [
+          "移动端展示极多列",
+          "非结构化内容"
+        ]
+      },
+      "accessibility": [
+        "使用原生 table 语义。"
+      ],
+      "example": "<Table :columns=\"columns\" :data=\"rows\" row-key=\"id\" selectable stripe />",
+      "tags": [
+        "data-grid",
+        "list"
+      ]
+    },
+    {
+      "name": "Skeleton",
+      "slug": "skeleton",
+      "title": "骨架屏",
+      "category": "feedback",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "在内容结构可预测时提供加载占位。",
+      "props": {
+        "width": {
+          "type": "string",
+          "default": "'100%'",
+          "description": "宽度。"
+        },
+        "height": {
+          "type": "string",
+          "default": "'1rem'",
+          "description": "高度。"
+        },
+        "circle": {
+          "type": "boolean",
+          "default": "false",
+          "description": "圆形占位。"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "true",
+          "description": "是否展示骨架；false 时渲染默认插槽。"
+        },
+        "rows": {
+          "type": "number",
+          "default": "1",
+          "description": "骨架行数。"
+        },
+        "animated": {
+          "type": "boolean",
+          "default": "true",
+          "description": "启用闪动动画。"
+        }
+      },
+      "usage": {
+        "recommended": [
+          "首屏卡片",
+          "列表行加载"
+        ],
+        "avoid": [
+          "无法预测布局的长任务"
+        ]
+      },
+      "accessibility": [
+        "装饰性占位对读屏隐藏。"
+      ],
+      "example": "<Skeleton width=\"60%\" height=\"20px\" />",
+      "tags": [
+        "loading",
+        "placeholder"
+      ],
+      "slots": {
+        "template": "自定义骨架结构。",
+        "default": "加载完成后的真实内容。"
+      }
+    },
+    {
+      "name": "Progress",
+      "slug": "progress",
+      "title": "进度条",
+      "category": "feedback",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "展示可量化任务的完成进度。",
+      "props": {
+        "value": {
+          "type": "number",
+          "default": "0",
+          "description": "当前值。"
+        },
+        "max": {
+          "type": "number",
+          "default": "100",
+          "description": "最大值。"
+        },
+        "label": {
+          "type": "string",
+          "description": "任务标签。"
+        },
+        "showValue": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示百分比。"
+        },
+        "type": {
+          "type": "'line' | 'circle'",
+          "default": "'line'",
+          "description": "进度条类型。"
+        },
+        "status": {
+          "type": "'default' | 'success' | 'warning' | 'danger'",
+          "default": "'default'",
+          "description": "语义状态。"
+        },
+        "color": {
+          "type": "string",
+          "description": "自定义进度颜色。"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "default": "7",
+          "description": "线条宽度。"
+        },
+        "size": {
+          "type": "number",
+          "default": "120",
+          "description": "环形进度尺寸。"
+        },
+        "striped": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示条纹。"
+        },
+        "animated": {
+          "type": "boolean",
+          "default": "false",
+          "description": "启用条纹动画。"
+        },
+        "format": {
+          "type": "(percent: number) => string",
+          "description": "格式化进度文字。"
+        }
+      },
+      "usage": {
+        "recommended": [
+          "上传",
+          "导入",
+          "步骤完成度"
+        ],
+        "avoid": [
+          "无法估算的等待，应使用 Loading"
+        ]
+      },
+      "accessibility": [
+        "基于进度条原语暴露 value/max。"
+      ],
+      "example": "<Progress :value=\"uploadProgress\" label=\"上传中\" show-value />",
+      "tags": [
+        "loading",
+        "percent"
+      ],
+      "slots": {
+        "label": "自定义标签。",
+        "format": "自定义进度文字，参数为 percent。"
+      }
+    },
+    {
+      "name": "Separator",
+      "slug": "separator",
+      "title": "分隔线",
+      "category": "layout",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "分隔相邻内容区域。",
+      "props": {
+        "orientation": {
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "方向。"
+        },
+        "decorative": {
+          "type": "boolean",
+          "default": "true",
+          "description": "是否仅为装饰。"
+        }
+      },
+      "usage": {
+        "recommended": [
+          "菜单分组",
+          "工具栏分区"
+        ],
+        "avoid": [
+          "用大量分隔线修复层级混乱"
+        ]
+      },
+      "accessibility": [
+        "非装饰场景提供 separator 语义。"
+      ],
+      "example": "<Separator />",
+      "tags": [
+        "divider",
+        "layout"
+      ]
+    },
+    {
+      "name": "Breadcrumb",
+      "slug": "breadcrumb",
+      "title": "面包屑",
+      "category": "navigation",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "展示当前页面在信息层级中的位置。",
+      "props": {
+        "items": {
+          "type": "BreadcrumbItem[]",
+          "required": true,
+          "description": "路径节点。"
+        },
+        "separator": {
+          "type": "string",
+          "default": "'/'",
+          "description": "路径分隔符。"
+        }
+      },
+      "usage": {
+        "recommended": [
+          "三层以上信息架构",
+          "详情页"
+        ],
+        "avoid": [
+          "扁平应用",
+          "替代历史后退"
+        ]
+      },
+      "accessibility": [
+        "使用 breadcrumb 导航语义。",
+        "当前项带 aria-current。"
+      ],
+      "example": "<Breadcrumb :items=\"[{ label: '组件', href: '/components/' }, { label: 'Button' }]\" />",
+      "tags": [
+        "path",
+        "navigation"
+      ],
+      "events": {
+        "click": "点击可导航路径项，载荷为 item、index、event。"
+      },
+      "slots": {
+        "separator": "自定义分隔符。",
+        "item": "自定义路径项。"
+      }
+    },
+    {
+      "name": "Pagination",
+      "slug": "pagination",
+      "title": "分页",
+      "category": "navigation",
+      "status": "stable",
+      "since": "0.1.0",
+      "description": "在大数据集合中按页导航。",
+      "props": {
+        "modelValue": {
+          "type": "number",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "total": {
+          "type": "number",
+          "required": true,
+          "description": "数据总数。"
+        },
+        "pageSize": {
+          "type": "number",
+          "default": "10",
+          "description": "每页数量。"
+        },
+        "pageSizeOptions": {
+          "type": "number[]",
+          "default": "[10, 20, 50, 100]",
+          "description": "每页数量选项。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "simple": {
+          "type": "boolean",
+          "default": "false",
+          "description": "简洁分页。"
+        },
+        "showTotal": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示总数。"
+        },
+        "showJumper": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示页码跳转。"
+        },
+        "showPageSize": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示每页数量选择。"
+        },
+        "totalText": {
+          "type": "string",
+          "description": "总数模板，例如“共 {total} 条”。"
+        },
+        "pageSizeText": {
+          "type": "string",
+          "description": "每页模板，例如“{size} 条/页”。"
+        },
+        "jumperText": {
+          "type": "string",
+          "description": "跳转提示。"
+        },
+        "pageUnit": {
+          "type": "string",
+          "description": "页码单位。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "hideOnSinglePage": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只有一页时隐藏。"
+        }
+      },
+      "events": {
+        "update:modelValue": "当前页变化。",
+        "update:pageSize": "每页数量变化。",
+        "change": "页码或每页数量变化。",
+        "pageSizeChange": "每页数量变化。"
+      },
+      "slots": {
+        "total": "自定义总数。",
+        "prev": "自定义上一页。",
+        "next": "自定义下一页。"
+      },
+      "usage": {
+        "recommended": [
+          "后台列表",
+          "搜索结果"
+        ],
+        "avoid": [
+          "少量数据",
+          "连续信息流"
+        ]
+      },
+      "accessibility": [
+        "容器提供分页导航标签。"
+      ],
+      "example": "<Pagination v-model=\"page\" :total=\"128\" total-text=\"共 {total} 条\" page-size-text=\"{size} 条/页\" />",
+      "tags": [
+        "pages",
+        "navigation"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "slug": "tabs",
+      "title": "标签页",
+      "category": "navigation",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "在同一上下文中切换并列内容。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "items": {
+          "type": "TabItem[]",
+          "required": true,
+          "description": "标签定义。"
+        },
+        "variant": {
+          "type": "'line' | 'pill'",
+          "default": "'line'",
+          "description": "视觉风格。"
+        },
+        "orientation": {
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "排列方向。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "closable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示关闭操作。"
+        },
+        "addable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示新增入口。"
+        }
+      },
+      "events": {
+        "update:modelValue": "当前标签变化。",
+        "change": "当前标签变化。",
+        "tabClick": "点击标签，载荷为 value、item、event。",
+        "close": "关闭标签。",
+        "add": "点击新增入口。"
+      },
+      "slots": {
+        "{value}": "对应标签内容。",
+        "tab": "自定义标签标题。",
+        "extra": "标签栏附加内容。"
+      },
+      "usage": {
+        "recommended": [
+          "并列视图",
+          "设置分组"
+        ],
+        "avoid": [
+          "顺序步骤",
+          "超过 7 个标签"
+        ]
+      },
+      "accessibility": [
+        "基于 Reka UI，支持方向键与 roving focus。"
+      ],
+      "example": "<Tabs v-model=\"tab\" :items=\"tabs\"><template #overview>概览内容</template></Tabs>",
+      "tags": [
+        "navigation",
+        "panels"
+      ]
+    },
+    {
+      "name": "Alert",
+      "slug": "alert",
+      "title": "提示",
+      "category": "feedback",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "在页面流中展示重要信息、警告或结果。",
+      "props": {
+        "title": {
+          "type": "string",
+          "description": "标题。"
+        },
+        "status": {
+          "type": "'default' | 'success' | 'warning' | 'danger' | 'info'",
+          "default": "'info'",
+          "description": "语义状态。"
+        },
+        "description": {
+          "type": "string",
+          "description": "说明内容。"
+        },
+        "closable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示关闭操作。"
+        },
+        "showIcon": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示状态图标。"
+        },
+        "banner": {
+          "type": "boolean",
+          "default": "false",
+          "description": "横幅样式。"
+        },
+        "center": {
+          "type": "boolean",
+          "default": "false",
+          "description": "内容居中。"
+        },
+        "closeText": {
+          "type": "string",
+          "description": "自定义关闭文字。"
+        }
+      },
+      "slots": {
+        "default": "说明内容。",
+        "icon": "自定义图标。",
+        "title": "自定义标题。",
+        "action": "附加操作。"
+      },
+      "usage": {
+        "recommended": [
+          "表单级错误",
+          "风险提示",
+          "操作结果"
+        ],
+        "avoid": [
+          "短暂反馈，应使用 Toast"
+        ]
+      },
+      "accessibility": [
+        "使用 alert 语义。",
+        "同时使用图标和文字表达状态。"
+      ],
+      "example": "<Alert status=\"warning\" title=\"需要注意\">此操作将在 24 小时后生效。</Alert>",
+      "tags": [
+        "notice",
+        "message"
+      ],
+      "events": {
+        "close": "点击关闭操作时触发。"
+      }
+    },
+    {
+      "name": "Empty",
+      "slug": "empty",
+      "title": "空状态",
+      "category": "feedback",
+      "status": "stable",
+      "since": "0.1.0",
+      "description": "数据为空时解释原因并引导下一步。",
+      "props": {
+        "description": {
+          "type": "string",
+          "description": "空状态说明，由业务或国际化层提供。"
+        },
+        "image": {
+          "type": "string",
+          "description": "自定义图片地址。"
+        },
+        "imageSize": {
+          "type": "number | string",
+          "default": "72",
+          "description": "图片尺寸。"
+        }
+      },
+      "slots": {
+        "description": "自定义说明。",
+        "image": "自定义空状态图。",
+        "action": "建议操作。"
+      },
+      "usage": {
+        "recommended": [
+          "初次使用",
+          "筛选无结果"
+        ],
+        "avoid": [
+          "加载过程"
+        ]
+      },
+      "accessibility": [
+        "说明应具体而可行动。"
+      ],
+      "example": "<Empty description=\"还没有项目\"><template #action><Button>创建项目</Button></template></Empty>",
+      "tags": [
+        "zero-state",
+        "feedback"
+      ]
+    },
+    {
+      "name": "Loading",
+      "slug": "loading",
+      "title": "加载指示",
+      "category": "feedback",
+      "status": "stable",
+      "since": "0.1.0",
+      "description": "不可量化等待的紧凑加载反馈。",
+      "props": {
+        "text": {
+          "type": "string",
+          "description": "状态文字，由业务或国际化层提供。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "fullscreen": {
+          "type": "boolean",
+          "default": "false",
+          "description": "全屏加载。"
+        },
+        "overlay": {
+          "type": "boolean",
+          "default": "false",
+          "description": "覆盖父级区域。"
+        }
+      },
+      "slots": {
+        "default": "自定义加载文字。",
+        "icon": "自定义加载图标。"
+      },
+      "usage": {
+        "recommended": [
+          "按钮外的短时等待",
+          "局部异步区域"
+        ],
+        "avoid": [
+          "可量化进度",
+          "内容结构可预测的首屏"
+        ]
+      },
+      "accessibility": [
+        "业务应传入可理解的状态文字。"
+      ],
+      "example": "<Loading text=\"正在同步\" />",
+      "tags": [
+        "spinner",
+        "feedback"
+      ]
+    },
+    {
+      "name": "Toast",
+      "slug": "toast",
+      "title": "轻提示",
+      "category": "feedback",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "短暂展示操作结果，不阻塞当前任务。",
+      "props": {
+        "modelValue": {
+          "type": "boolean",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "提示标题。"
+        },
+        "description": {
+          "type": "string",
+          "description": "补充信息。"
+        },
+        "status": {
+          "type": "'default' | 'success' | 'warning' | 'danger' | 'info'",
+          "default": "'default'",
+          "description": "状态。"
+        },
+        "duration": {
+          "type": "number",
+          "default": "4000",
+          "description": "自动关闭毫秒数，0 表示不自动关闭。"
+        },
+        "actionText": {
+          "type": "string",
+          "description": "可选操作文字。"
+        },
+        "closable": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示关闭操作。"
+        },
+        "pauseOnHover": {
+          "type": "boolean",
+          "default": "true",
+          "description": "悬浮时暂停自动关闭。"
+        }
+      },
+      "events": {
+        "update:modelValue": "显示状态变化。",
+        "action": "点击操作。",
+        "close": "关闭时触发。",
+        "openChange": "显示状态变化。"
+      },
+      "usage": {
+        "recommended": [
+          "保存成功",
+          "复制完成",
+          "可恢复错误"
+        ],
+        "avoid": [
+          "需要用户立即决策的阻塞信息"
+        ]
+      },
+      "accessibility": [
+        "使用礼貌 live region。"
+      ],
+      "example": "<Toast v-model=\"showSaved\" title=\"已保存\" status=\"success\" />",
+      "tags": [
+        "notification",
+        "feedback"
+      ],
+      "slots": {
+        "icon": "自定义状态图标。",
+        "title": "自定义标题。",
+        "default": "说明内容。",
+        "action": "自定义操作。"
+      }
+    },
+    {
+      "name": "Dialog",
+      "slug": "dialog",
+      "title": "对话框",
+      "category": "overlay",
+      "status": "stable",
+      "since": "0.1.0",
+      "description": "需要用户集中注意并完成确认或短任务的模态窗口。",
+      "props": {
+        "modelValue": {
+          "type": "boolean",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "title": {
+          "type": "string",
+          "description": "标题。"
+        },
+        "closeOnOverlay": {
+          "type": "boolean",
+          "default": "true",
+          "description": "点击遮罩是否关闭。"
+        },
+        "description": {
+          "type": "string",
+          "description": "标题下说明。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "'520px'",
+          "description": "对话框宽度。"
+        },
+        "fullscreen": {
+          "type": "boolean",
+          "default": "false",
+          "description": "全屏展示。"
+        },
+        "closable": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示关闭操作。"
+        },
+        "closeOnEsc": {
+          "type": "boolean",
+          "default": "true",
+          "description": "按 Esc 关闭。"
+        },
+        "destroyOnClose": {
+          "type": "boolean",
+          "default": "false",
+          "description": "关闭时销毁内容。"
+        }
+      },
+      "events": {
+        "update:modelValue": "打开状态变化，用于 v-model。",
+        "close": "关闭后触发。",
+        "openChange": "每次打开或关闭时触发，载荷为 boolean。",
+        "open": "打开后触发。"
+      },
+      "slots": {
+        "title": "自定义标题。",
+        "default": "主体。",
+        "footer": "操作区。",
+        "description": "自定义说明。",
+        "close": "自定义关闭图标。"
+      },
+      "usage": {
+        "recommended": [
+          "危险确认",
+          "短表单"
+        ],
+        "avoid": [
+          "复杂多步骤任务",
+          "仅展示无关信息"
+        ]
+      },
+      "accessibility": [
+        "基于 Reka UI，内置焦点陷阱、Esc 关闭和焦点返回。"
+      ],
+      "example": "<Dialog v-model=\"open\" title=\"删除项目？\"><template #footer><Button variant=\"danger\">确认删除</Button></template></Dialog>",
+      "tags": [
+        "modal",
+        "overlay"
+      ]
+    },
+    {
+      "name": "Sheet",
+      "slug": "sheet",
+      "title": "抽屉",
+      "category": "overlay",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "从屏幕边缘进入的辅助任务面板。",
+      "props": {
+        "modelValue": {
+          "type": "boolean",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "title": {
+          "type": "string",
+          "description": "标题。"
+        },
+        "description": {
+          "type": "string",
+          "description": "说明。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "尺寸。"
+        },
+        "placement": {
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "description": "浮层首选方位。",
+          "default": "'right'"
+        },
+        "closable": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示关闭操作。"
+        },
+        "closeOnOverlay": {
+          "type": "boolean",
+          "default": "true",
+          "description": "点击遮罩关闭。"
+        },
+        "closeOnEsc": {
+          "type": "boolean",
+          "default": "true",
+          "description": "按 Esc 关闭。"
+        },
+        "destroyOnClose": {
+          "type": "boolean",
+          "default": "false",
+          "description": "关闭时销毁内容。"
+        }
+      },
+      "events": {
+        "update:modelValue": "打开状态变化，用于 v-model。",
+        "close": "关闭后触发。",
+        "openChange": "每次打开或关闭时触发，载荷为 boolean。",
+        "open": "打开后触发。"
+      },
+      "slots": {
+        "default": "主体。",
+        "footer": "操作区。",
+        "title": "自定义标题。",
+        "description": "自定义说明。",
+        "close": "自定义关闭图标。"
+      },
+      "usage": {
+        "recommended": [
+          "详情预览",
+          "筛选面板",
+          "辅助编辑"
+        ],
+        "avoid": [
+          "必须立即确认的高风险操作"
+        ]
+      },
+      "accessibility": [
+        "复用 Dialog 原语的焦点管理。"
+      ],
+      "example": "<Sheet v-model=\"open\" title=\"项目详情\" placement=\"right\">…</Sheet>",
+      "tags": [
+        "drawer",
+        "overlay"
+      ]
+    },
+    {
+      "name": "Popover",
+      "slug": "popover",
+      "title": "弹出层",
+      "category": "overlay",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "围绕触发器展示轻量交互内容。",
+      "props": {
+        "modelValue": {
+          "type": "boolean",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "align": {
+          "type": "'start' | 'center' | 'end'",
+          "default": "'center'",
+          "description": "对齐。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "'320px'",
+          "description": "内容宽度。"
+        },
+        "placement": {
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "description": "浮层首选方位。",
+          "default": "'bottom'"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        },
+        "modal": {
+          "type": "boolean",
+          "default": "false",
+          "description": "启用模态交互。"
+        },
+        "closeOnEsc": {
+          "type": "boolean",
+          "default": "true",
+          "description": "按 Esc 关闭。"
+        },
+        "closeOnOutside": {
+          "type": "boolean",
+          "default": "true",
+          "description": "点击外部关闭。"
+        }
+      },
+      "events": {
+        "update:modelValue": "打开状态变化，用于 v-model。",
+        "openChange": "每次打开或关闭时触发，载荷为 boolean。",
+        "open": "打开后触发。",
+        "close": "关闭后触发。"
+      },
+      "slots": {
+        "trigger": "触发元素。",
+        "default": "弹出内容。",
+        "arrow": "自定义箭头。"
+      },
+      "usage": {
+        "recommended": [
+          "日期选择",
+          "小型设置",
+          "信息预览"
+        ],
+        "avoid": [
+          "长表单",
+          "危险确认"
+        ]
+      },
+      "accessibility": [
+        "基于 Reka UI 处理定位与外部点击。"
+      ],
+      "example": "<Popover v-model=\"open\"><template #trigger><Button>打开</Button></template>内容</Popover>",
+      "tags": [
+        "floating",
+        "overlay"
+      ]
+    },
+    {
+      "name": "Tooltip",
+      "slug": "tooltip",
+      "title": "文字提示",
+      "category": "overlay",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "为图标或截断内容提供简短补充说明。",
+      "props": {
+        "content": {
+          "type": "string",
+          "required": true,
+          "description": "提示文字。"
+        },
+        "delay": {
+          "type": "number",
+          "default": "300",
+          "description": "显示延迟。"
+        },
+        "modelValue": {
+          "type": "boolean",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "placement": {
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "description": "浮层首选方位。",
+          "default": "'top'"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        }
+      },
+      "slots": {
+        "default": "触发元素。",
+        "content": "提示内容。"
+      },
+      "usage": {
+        "recommended": [
+          "纯图标按钮说明",
+          "截断文本"
+        ],
+        "avoid": [
+          "承载关键操作",
+          "长段落"
+        ]
+      },
+      "accessibility": [
+        "支持键盘聚焦触发。"
+      ],
+      "example": "<Tooltip content=\"复制链接\"><Button variant=\"ghost\">复制</Button></Tooltip>",
+      "tags": [
+        "hint",
+        "overlay"
+      ],
+      "events": {
+        "update:modelValue": "显示状态变化。",
+        "openChange": "显示状态变化。"
+      }
+    },
+    {
+      "name": "DropdownMenu",
+      "slug": "dropdown-menu",
+      "title": "下拉菜单",
+      "category": "overlay",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "由触发器打开的一组上下文操作。",
+      "props": {
+        "items": {
+          "type": "DropdownMenuItemData[]",
+          "required": true,
+          "description": "菜单项。"
+        },
+        "label": {
+          "type": "string",
+          "description": "分组标签。"
+        },
+        "align": {
+          "type": "'start' | 'center' | 'end'",
+          "default": "'end'",
+          "description": "对齐。"
+        },
+        "modelValue": {
+          "type": "boolean",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "placement": {
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "description": "浮层首选方位。",
+          "default": "'bottom'"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        }
+      },
+      "events": {
+        "select": "选择菜单项，载荷为 key 与 item。",
+        "update:modelValue": "打开状态变化。",
+        "openChange": "打开状态变化。"
+      },
+      "slots": {
+        "trigger": "触发元素。",
+        "label": "分组标签。",
+        "item": "自定义菜单项。"
+      },
+      "usage": {
+        "recommended": [
+          "次要操作集合",
+          "更多菜单"
+        ],
+        "avoid": [
+          "主要操作",
+          "复杂表单"
+        ]
+      },
+      "accessibility": [
+        "基于 Reka UI，支持完整菜单键盘模式。"
+      ],
+      "example": "<DropdownMenu :items=\"actions\" @select=\"run\"><template #trigger><Button variant=\"ghost\">更多</Button></template></DropdownMenu>",
+      "tags": [
+        "menu",
+        "actions"
+      ]
+    },
+    {
+      "name": "Command",
+      "slug": "command",
+      "title": "命令面板",
+      "category": "overlay",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "可搜索的操作或跳转列表，是组合搜索体验的基础。",
+      "props": {
+        "items": {
+          "type": "CommandItem[]",
+          "required": true,
+          "description": "命令数据。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "搜索提示，由业务或国际化层提供。"
+        },
+        "emptyText": {
+          "type": "string",
+          "description": "无结果文案。"
+        },
+        "ariaLabel": {
+          "type": "string",
+          "description": "搜索框可访问名称。"
+        }
+      },
+      "events": {
+        "select": "选择命令，载荷为 value。"
+      },
+      "usage": {
+        "recommended": [
+          "全局命令",
+          "快速跳转",
+          "可搜索选项"
+        ],
+        "avoid": [
+          "固定少量选项"
+        ]
+      },
+      "accessibility": [
+        "业务应提供明确的搜索标签。",
+        "禁用项不可触发。"
+      ],
+      "example": "<Command :items=\"commands\" placeholder=\"搜索页面或命令\" empty-text=\"无匹配结果\" @select=\"execute\" />",
+      "tags": [
+        "search",
+        "palette"
+      ]
+    },
+    {
+      "name": "Accordion",
+      "slug": "accordion",
+      "title": "手风琴",
+      "category": "disclosure",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "在有限空间内按需展开一组内容。",
+      "props": {
+        "items": {
+          "type": "AccordionItemData[]",
+          "required": true,
+          "description": "折叠项。"
+        },
+        "modelValue": {
+          "type": "string | string[]",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "multiple": {
+          "type": "boolean",
+          "default": "false",
+          "description": "允许同时展开多项。"
+        },
+        "collapsible": {
+          "type": "boolean",
+          "default": "true",
+          "description": "允许全部收起。"
+        }
+      },
+      "slots": {
+        "{value}": "按 value 自定义内容。",
+        "header": "自定义所有条目标题，参数为 item。",
+        "icon": "自定义展开图标。"
+      },
+      "usage": {
+        "recommended": [
+          "FAQ",
+          "次要详情",
+          "设置分组"
+        ],
+        "avoid": [
+          "必须同时比较的内容"
+        ]
+      },
+      "accessibility": [
+        "基于 Reka UI，支持键盘导航和 aria-expanded。"
+      ],
+      "example": "<Accordion :items=\"faqItems\" />",
+      "tags": [
+        "collapse",
+        "faq"
+      ],
+      "events": {
+        "update:modelValue": "展开项变化。",
+        "change": "展开项变化。"
+      }
+    },
+    {
+      "name": "Collapsible",
+      "slug": "collapsible",
+      "title": "折叠面板",
+      "category": "disclosure",
+      "status": "stable",
+      "since": "0.2.0",
+      "description": "控制单一区域的显示与隐藏。",
+      "props": {
+        "modelValue": {
+          "type": "boolean",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "title": {
+          "type": "string",
+          "description": "触发器标题。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互并降低视觉强调。"
+        }
+      },
+      "events": {
+        "update:modelValue": "展开状态变化。"
+      },
+      "slots": {
+        "trigger": "自定义触发器。",
+        "default": "折叠内容。"
+      },
+      "usage": {
+        "recommended": [
+          "高级选项",
+          "可选详情"
+        ],
+        "avoid": [
+          "多项集合，应使用 Accordion"
+        ]
+      },
+      "accessibility": [
+        "触发器自动暴露展开状态。"
+      ],
+      "example": "<Collapsible v-model=\"open\" title=\"高级选项\">…</Collapsible>",
+      "tags": [
+        "collapse",
+        "details"
+      ]
+    },
+    {
+      "name": "ButtonGroup",
+      "slug": "button-group",
+      "title": "按钮组",
+      "category": "action",
+      "description": "将关联操作、输入或弹出触发器合并为一个紧凑且可键盘导航的控件组。",
+      "props": {
+        "orientation": {
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "排列方向。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用整组操作。"
+        },
+        "label": {
+          "type": "string",
+          "description": "按钮组的可访问名称。"
+        }
+      },
+      "slots": {
+        "default": "Button、Input、ButtonGroupText、ButtonGroupSeparator 或嵌套 ButtonGroup。"
+      },
+      "example": "<ButtonGroup label=\"编辑操作\"><Button variant=\"outline\">撤销</Button><Button variant=\"outline\">重做</Button></ButtonGroup>",
+      "tags": [
+        "button",
+        "group",
+        "toolbar"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要按钮组表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "RangeCalendar",
+      "slug": "range-calendar",
+      "title": "范围日历",
+      "category": "form",
+      "description": "以单月或多月日历选择连续日期范围，包含完整键盘交互、边界与不可用状态。",
+      "props": {
+        "modelValue": {
+          "type": "DateRangeValue | null",
+          "description": "受控值，支持 v-model。"
+        },
+        "numberOfMonths": {
+          "type": "number",
+          "default": "2",
+          "description": "同时显示的月份数量。"
+        },
+        "locale": {
+          "type": "string",
+          "default": "ConfigProvider locale",
+          "description": "区域语言；默认继承 ConfigProvider。"
+        },
+        "weekStartsOn": {
+          "type": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+          "default": "1",
+          "description": "每周起始日。"
+        },
+        "weekdayFormat": {
+          "type": "'narrow' | 'short' | 'long'",
+          "default": "'short'",
+          "description": "星期文本格式。"
+        },
+        "fixedWeeks": {
+          "type": "boolean",
+          "default": "true",
+          "description": "固定显示六周以避免高度跳动。"
+        },
+        "pagedNavigation": {
+          "type": "boolean",
+          "default": "false",
+          "description": "按当前展示月份数量翻页。"
+        },
+        "min": {
+          "type": "string",
+          "description": "最早可选日期（YYYY-MM-DD）。"
+        },
+        "max": {
+          "type": "string",
+          "description": "最晚可选日期（YYYY-MM-DD）。"
+        },
+        "maximumDays": {
+          "type": "number",
+          "description": "范围最多包含的天数。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读。"
+        },
+        "calendarLabel": {
+          "type": "string",
+          "description": "日历可访问名称。"
+        },
+        "previousLabel": {
+          "type": "string",
+          "default": "ConfigProvider locale",
+          "description": "上一页按钮名称，可覆盖语言包。"
+        },
+        "nextLabel": {
+          "type": "string",
+          "default": "ConfigProvider locale",
+          "description": "下一页按钮名称，可覆盖语言包。"
+        }
+      },
+      "events": {
+        "update:modelValue": "任一范围端点变化。",
+        "change": "完整范围选择完成。"
+      },
+      "example": "<RangeCalendar v-model=\"range\" :number-of-months=\"2\" :maximum-days=\"30\" />",
+      "tags": [
+        "date",
+        "range",
+        "calendar"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要范围日历表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "ScrollArea",
+      "slug": "scroll-area",
+      "title": "滚动区域",
+      "category": "layout",
+      "description": "保留原生滚动行为，同时提供跨浏览器一致的悬浮滚动条。",
+      "props": {
+        "width": {
+          "type": "string | number",
+          "description": "区域宽度。"
+        },
+        "height": {
+          "type": "string | number",
+          "description": "区域高度。"
+        },
+        "type": {
+          "type": "'auto' | 'always' | 'scroll' | 'hover' | 'glimpse'",
+          "default": "'hover'",
+          "description": "滚动条可见策略。"
+        },
+        "orientation": {
+          "type": "'vertical' | 'horizontal' | 'both'",
+          "default": "'vertical'",
+          "description": "允许滚动的方向。"
+        },
+        "scrollHideDelay": {
+          "type": "number",
+          "default": "600",
+          "description": "交互结束后的隐藏延迟。"
+        },
+        "bordered": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示边框。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "圆角。"
+        }
+      },
+      "slots": {
+        "default": "可滚动内容。"
+      },
+      "example": "<ScrollArea height=\"240px\" bordered><div v-for=\"item in items\">{{ item }}</div></ScrollArea>",
+      "tags": [
+        "scroll",
+        "viewport",
+        "layout"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要滚动区域表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Sidebar",
+      "slug": "sidebar",
+      "title": "侧边栏",
+      "category": "navigation",
+      "description": "组合式应用导航，支持桌面折叠、移动端抽屉、左右位置、浮动与内嵌形态。",
+      "props": {
+        "side": {
+          "type": "'left' | 'right'",
+          "default": "'left'",
+          "description": "所在侧。"
+        },
+        "variant": {
+          "type": "'sidebar' | 'floating' | 'inset'",
+          "default": "'sidebar'",
+          "description": "容器形态。"
+        },
+        "collapsible": {
+          "type": "'offcanvas' | 'icon' | 'none'",
+          "default": "'offcanvas'",
+          "description": "桌面收起方式。"
+        },
+        "label": {
+          "type": "string",
+          "description": "导航区可访问名称。"
+        }
+      },
+      "slots": {
+        "default": "Header、Content、Footer、Group 与 Menu 等组合部件。"
+      },
+      "example": "<SidebarProvider><Sidebar collapsible=\"icon\"><SidebarContent>...</SidebarContent></Sidebar><SidebarInset><SidebarTrigger /></SidebarInset></SidebarProvider>",
+      "tags": [
+        "sidebar",
+        "navigation",
+        "layout"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要侧边栏表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Shimmer",
+      "slug": "shimmer",
+      "title": "微光文字",
+      "category": "feedback",
+      "description": "使用 currentColor 的纯 CSS 文本扫光效果，适合强调加载、生成或新功能状态。",
+      "props": {
+        "as": {
+          "type": "string",
+          "default": "'span'",
+          "description": "渲染标签。"
+        },
+        "duration": {
+          "type": "number",
+          "default": "2000",
+          "description": "动画周期（毫秒）。"
+        },
+        "spread": {
+          "type": "string",
+          "default": "'calc(3ch + 40px)'",
+          "description": "高光宽度。"
+        },
+        "angle": {
+          "type": "number",
+          "default": "20",
+          "description": "高光角度。"
+        },
+        "color": {
+          "type": "string",
+          "description": "文字基色；默认继承 currentColor。"
+        },
+        "once": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只播放一次。"
+        },
+        "reverse": {
+          "type": "boolean",
+          "default": "false",
+          "description": "反向播放。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "关闭动画。"
+        }
+      },
+      "slots": {
+        "default": "文字内容。"
+      },
+      "example": "<Shimmer :duration=\"1800\">正在生成设计稿...</Shimmer>",
+      "tags": [
+        "shimmer",
+        "animation",
+        "text"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要微光文字表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Tag",
+      "slug": "tag",
+      "title": "标签",
+      "category": "data-display",
+      "description": "以紧凑形式标记属性、分类和状态。",
+      "props": {
+        "variant": {
+          "type": "'solid' | 'soft' | 'outline'",
+          "default": "'soft'",
+          "description": "视觉强度。"
+        },
+        "color": {
+          "type": "'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'",
+          "default": "'default'",
+          "description": "语义颜色，与 variant 独立组合。"
+        },
+        "dot": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示状态圆点。"
+        },
+        "closable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示关闭操作。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "bordered": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示边框。"
+        }
+      },
+      "events": {
+        "close": "点击关闭操作时触发。"
+      },
+      "slots": {
+        "default": "标签内容。"
+      },
+      "example": "<Tag variant=\"outline\" color=\"info\" dot>设计系统</Tag>",
+      "tags": [
+        "tag",
+        "status",
+        "category"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要标签表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "PageHeader",
+      "slug": "page-header",
+      "title": "页头",
+      "category": "layout",
+      "description": "组织页面标题、说明和主要操作。",
+      "props": {
+        "title": {
+          "type": "string",
+          "description": "页面标题。"
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "辅助说明。"
+        }
+      },
+      "slots": {
+        "title": "自定义标题。",
+        "subtitle": "自定义说明。",
+        "extra": "右侧操作区。"
+      },
+      "example": "<PageHeader title=\"客户列表\" subtitle=\"管理全部企业客户\"><template #extra><Button>新建客户</Button></template></PageHeader>",
+      "tags": [
+        "page",
+        "header",
+        "layout"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要页头表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Affix",
+      "slug": "affix",
+      "title": "固钉",
+      "category": "layout",
+      "description": "将操作或导航固定在滚动容器的可视区域。",
+      "props": {
+        "offsetTop": {
+          "type": "number",
+          "default": "0",
+          "description": "距离顶部的偏移。"
+        },
+        "zIndex": {
+          "type": "number",
+          "default": "20",
+          "description": "层级。"
+        }
+      },
+      "slots": {
+        "default": "需要固定的内容。"
+      },
+      "example": "<Affix :offset-top=\"16\"><Button>固定操作</Button></Affix>",
+      "tags": [
+        "sticky",
+        "layout"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要固钉表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Anchor",
+      "slug": "anchor",
+      "title": "锚点",
+      "category": "navigation",
+      "description": "展示当前页面的章节导航并支持快速跳转。",
+      "props": {
+        "items": {
+          "type": "AnchorItem[]",
+          "required": true,
+          "description": "锚点条目。"
+        },
+        "offset": {
+          "type": "number",
+          "default": "12",
+          "description": "滚动偏移。"
+        },
+        "direction": {
+          "type": "'vertical' | 'horizontal'",
+          "default": "'vertical'",
+          "description": "排列方向。"
+        },
+        "container": {
+          "type": "() => HTMLElement | Window",
+          "description": "返回需要滚动的容器；不传时滚动窗口。"
+        },
+        "behavior": {
+          "type": "'auto' | 'smooth'",
+          "default": "'smooth'",
+          "description": "滚动行为。"
+        }
+      },
+      "events": {
+        "change": "当前锚点变化，载荷为 href 与条目。"
+      },
+      "example": "<Anchor :items=\"sections\" :container=\"() => scrollContainer\" />",
+      "tags": [
+        "toc",
+        "navigation"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要锚点表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "AutoComplete",
+      "slug": "auto-complete",
+      "title": "自动补全",
+      "category": "form",
+      "description": "根据输入内容过滤并建议候选项。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。"
+        },
+        "options": {
+          "type": "(string | OptionItem)[]",
+          "required": true,
+          "description": "候选项。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "空值提示。"
+        },
+        "clearable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "有值时显示清空操作。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "variant": {
+          "type": "'outline' | 'filled' | 'underlined' | 'borderless'",
+          "default": "'outline'",
+          "description": "边框与背景风格。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large' | 'full' | number",
+          "default": "'medium'",
+          "description": "圆角。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "320px",
+          "description": "控件宽度；在 Form 内默认占满表单项。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态，可聚焦但不可修改。"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "false",
+          "description": "加载态。"
+        },
+        "emptyText": {
+          "type": "string",
+          "default": "'暂无匹配项'",
+          "description": "无匹配项提示。"
+        },
+        "filterOption": {
+          "type": "(query, option) => boolean",
+          "description": "自定义过滤。"
+        }
+      },
+      "events": {
+        "update:modelValue": "输入值变化。",
+        "input": "每次输入。",
+        "change": "选择或清空后触发。",
+        "select": "选择建议项。",
+        "search": "搜索词变化。",
+        "clear": "清空。",
+        "openChange": "建议面板状态变化。",
+        "focus": "获得焦点。",
+        "blur": "失去焦点。"
+      },
+      "example": "<AutoComplete v-model=\"city\" :options=\"cities\" placeholder=\"输入城市\" />",
+      "tags": [
+        "suggest",
+        "input"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要自动补全表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "BackTop",
+      "slug": "back-top",
+      "title": "返回顶部",
+      "category": "navigation",
+      "description": "页面滚动较深时快速返回顶部。",
+      "props": {
+        "visibilityHeight": {
+          "type": "number",
+          "default": "240",
+          "description": "出现前的滚动距离。"
+        },
+        "target": {
+          "type": "() => HTMLElement | Window",
+          "description": "滚动容器。"
+        },
+        "size": {
+          "type": "number",
+          "default": "40",
+          "description": "按钮尺寸。"
+        },
+        "radius": {
+          "type": "string | number",
+          "default": "12",
+          "description": "圆角。"
+        },
+        "right": {
+          "type": "number",
+          "default": "24",
+          "description": "右侧偏移。"
+        },
+        "bottom": {
+          "type": "number",
+          "default": "24",
+          "description": "底部偏移。"
+        }
+      },
+      "slots": {
+        "default": "自定义按钮内容，默认为向上图标。"
+      },
+      "example": "<BackTop :visibility-height=\"300\" :size=\"44\" radius=\"50%\" />",
+      "tags": [
+        "scroll",
+        "navigation"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要返回顶部表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Calendar",
+      "slug": "calendar",
+      "title": "日历",
+      "category": "data-display",
+      "description": "以月视图展示日期并支持选择。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。"
+        },
+        "locale": {
+          "type": "string",
+          "default": "ConfigProvider locale",
+          "description": "区域语言；默认继承 ConfigProvider。"
+        },
+        "fullscreen": {
+          "type": "boolean",
+          "default": "false",
+          "description": "占满容器宽度。"
+        }
+      },
+      "events": {
+        "update:modelValue": "日期变化。",
+        "change": "选择日期。"
+      },
+      "example": "<Calendar v-model=\"date\" />",
+      "tags": [
+        "date",
+        "month"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要日历表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Carousel",
+      "slug": "carousel",
+      "title": "轮播",
+      "category": "data-display",
+      "description": "循环展示一组重点内容、图片或引导页。",
+      "props": {
+        "items": {
+          "type": "CarouselItem[]",
+          "required": true,
+          "description": "轮播内容。"
+        },
+        "modelValue": {
+          "type": "number",
+          "description": "受控值，支持 v-model。"
+        },
+        "autoplay": {
+          "type": "boolean",
+          "default": "false",
+          "description": "是否自动切换。"
+        },
+        "interval": {
+          "type": "number",
+          "default": "3000",
+          "description": "自动切换间隔。"
+        },
+        "loop": {
+          "type": "boolean",
+          "default": "true",
+          "description": "循环切换。"
+        },
+        "pauseOnHover": {
+          "type": "boolean",
+          "default": "true",
+          "description": "悬浮时暂停。"
+        },
+        "previousAriaLabel": {
+          "type": "string",
+          "description": "上一项的可访问名称。"
+        },
+        "nextAriaLabel": {
+          "type": "string",
+          "description": "下一项的可访问名称。"
+        },
+        "slideAriaLabel": {
+          "type": "string",
+          "description": "指示器模板，支持 {index}。"
+        }
+      },
+      "events": {
+        "update:modelValue": "当前项变化。",
+        "change": "切换完成。"
+      },
+      "slots": {
+        "default": "自定义当前项。"
+      },
+      "example": "<Carousel v-model=\"slide\" :items=\"banners\" autoplay next-aria-label=\"下一张\" />",
+      "tags": [
+        "banner",
+        "slideshow"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要轮播表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Cascader",
+      "slug": "cascader",
+      "title": "级联选择",
+      "category": "form",
+      "description": "从具有层级关系的数据中逐级选择。",
+      "props": {
+        "modelValue": {
+          "type": "(string | number)[]",
+          "description": "受控值，支持 v-model。"
+        },
+        "options": {
+          "type": "OptionItem[]",
+          "required": true,
+          "description": "树形选项。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "提示，由业务或国际化层提供。"
+        },
+        "searchable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "搜索完整路径。"
+        },
+        "clearable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "有值时显示清空操作。"
+        },
+        "changeOnSelect": {
+          "type": "boolean",
+          "default": "false",
+          "description": "选择任意层级即提交。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "variant": {
+          "type": "'outline' | 'filled' | 'underlined' | 'borderless'",
+          "default": "'outline'",
+          "description": "边框与背景风格。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large' | 'full' | number",
+          "default": "'medium'",
+          "description": "圆角。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "320px",
+          "description": "控件宽度；在 Form 内默认占满表单项。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态，可聚焦但不可修改。"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "false",
+          "description": "加载态。"
+        },
+        "showPath": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示完整路径。"
+        },
+        "separator": {
+          "type": "string",
+          "default": "' / '",
+          "description": "路径分隔符。"
+        },
+        "emptyText": {
+          "type": "string",
+          "default": "'暂无数据'",
+          "description": "空状态文字。"
+        },
+        "filterOption": {
+          "type": "(query, path) => boolean",
+          "description": "自定义路径过滤。"
+        }
+      },
+      "events": {
+        "update:modelValue": "路径变化。",
+        "change": "路径提交。",
+        "search": "搜索词变化。",
+        "clear": "清空。",
+        "openChange": "面板状态变化。",
+        "focus": "获得焦点。",
+        "blur": "失去焦点。"
+      },
+      "slots": {
+        "option": "自定义搜索结果。",
+        "empty": "自定义空状态。"
+      },
+      "example": "<Cascader v-model=\"region\" :options=\"regions\" placeholder=\"选择地区\" searchable clearable />",
+      "tags": [
+        "hierarchy",
+        "select"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要级联选择表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "ColorPicker",
+      "slug": "color-picker",
+      "title": "颜色选择器",
+      "category": "form",
+      "description": "选择并展示标准颜色值。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        },
+        "showText": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示颜色文本。"
+        }
+      },
+      "events": {
+        "update:modelValue": "颜色变化。",
+        "change": "颜色提交。"
+      },
+      "example": "<ColorPicker v-model=\"brandColor\" />",
+      "tags": [
+        "color",
+        "form"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要颜色选择器表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Comment",
+      "slug": "comment",
+      "title": "评论",
+      "category": "data-display",
+      "description": "展示作者、时间、正文与评论操作。",
+      "props": {
+        "author": {
+          "type": "string",
+          "description": "作者名，由业务层提供。"
+        },
+        "avatar": {
+          "type": "string",
+          "description": "头像地址。"
+        },
+        "datetime": {
+          "type": "string",
+          "description": "时间文本。"
+        },
+        "content": {
+          "type": "string",
+          "description": "评论正文。"
+        }
+      },
+      "slots": {
+        "default": "评论正文。",
+        "actions": "评论操作。"
+      },
+      "example": "<Comment author=\"周然\" datetime=\"刚刚\" content=\"这个方案很清晰。\" />",
+      "tags": [
+        "social",
+        "content"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要评论表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "DatePicker",
+      "slug": "date-picker",
+      "title": "日期选择器",
+      "category": "form",
+      "description": "输入或选择符合约束的日期。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。"
+        },
+        "min": {
+          "type": "string",
+          "description": "最小日期。"
+        },
+        "max": {
+          "type": "string",
+          "description": "最大日期。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "控件高度。"
+        },
+        "variant": {
+          "type": "'outline' | 'filled' | 'underlined' | 'borderless'",
+          "default": "'outline'",
+          "description": "边框与背景风格。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large' | 'full' | number",
+          "default": "'medium'",
+          "description": "圆角。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "320px",
+          "description": "控件宽度；在 Form 内默认占满表单项。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读。"
+        }
+      },
+      "events": {
+        "update:modelValue": "日期变化。",
+        "change": "日期提交。",
+        "focus": "获得焦点。",
+        "blur": "失去焦点。"
+      },
+      "example": "<DatePicker v-model=\"startDate\" min=\"2026-01-01\" />",
+      "tags": [
+        "date",
+        "form"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要日期选择器表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Descriptions",
+      "slug": "descriptions",
+      "title": "描述列表",
+      "category": "data-display",
+      "description": "按字段和值展示对象的结构化详情。",
+      "props": {
+        "items": {
+          "type": "DescriptionItem[]",
+          "required": true,
+          "description": "描述项。"
+        },
+        "title": {
+          "type": "string",
+          "description": "标题。"
+        },
+        "extra": {
+          "type": "string",
+          "description": "右侧额外内容。"
+        },
+        "columns": {
+          "type": "number",
+          "default": "2",
+          "description": "列数。"
+        },
+        "bordered": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示边框。"
+        },
+        "layout": {
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "标签和值的布局。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "间距尺寸。"
+        },
+        "colon": {
+          "type": "boolean",
+          "default": "true",
+          "description": "标签后显示冒号。"
+        },
+        "labelWidth": {
+          "type": "string | number",
+          "description": "标签宽度。"
+        },
+        "emptyText": {
+          "type": "string",
+          "description": "空值展示，由业务层提供。"
+        }
+      },
+      "slots": {
+        "title": "自定义标题。",
+        "extra": "额外操作。",
+        "label": "自定义标签。",
+        "item": "自定义值。"
+      },
+      "example": "<Descriptions title=\"客户信息\" :items=\"customerFields\" bordered />",
+      "tags": [
+        "details",
+        "fields"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要描述列表表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Form",
+      "slug": "form",
+      "title": "表单",
+      "category": "form",
+      "description": "组织字段、提交与重置行为的表单容器。",
+      "props": {
+        "model": {
+          "type": "Record<string, unknown>",
+          "default": "{}",
+          "description": "表单数据。"
+        },
+        "layout": {
+          "type": "'vertical' | 'horizontal' | 'inline'",
+          "default": "'vertical'",
+          "description": "布局。"
+        },
+        "labelPosition": {
+          "type": "'top' | 'left' | 'right'",
+          "default": "'top'",
+          "description": "全局标签位置。"
+        },
+        "labelWidth": {
+          "type": "string | number",
+          "description": "左右布局时的标签宽度。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        }
+      },
+      "events": {
+        "submit": "表单提交。",
+        "reset": "表单重置。"
+      },
+      "slots": {
+        "default": "表单字段。"
+      },
+      "example": "<Form :model=\"form\" label-position=\"left\" :label-width=\"96\" @submit=\"save\"><FormItem label=\"名称\"><Input v-model=\"form.name\" /></FormItem><Button native-type=\"submit\">保存</Button></Form>",
+      "tags": [
+        "form",
+        "validation"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要表单表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Grid",
+      "slug": "grid",
+      "title": "栅格",
+      "category": "layout",
+      "description": "用响应式网格组织页面内容。",
+      "props": {
+        "columns": {
+          "type": "number",
+          "default": "12",
+          "description": "栅格列数。"
+        },
+        "gap": {
+          "type": "number | string",
+          "default": "16",
+          "description": "间距。"
+        },
+        "minItemWidth": {
+          "type": "number | string",
+          "description": "响应式项目最小宽度。"
+        },
+        "align": {
+          "type": "'start' | 'center' | 'end' | 'stretch'",
+          "default": "'stretch'",
+          "description": "对齐方式。"
+        }
+      },
+      "slots": {
+        "default": "网格内容。"
+      },
+      "example": "<Grid :columns=\"3\" :gap=\"16\"><Card v-for=\"item in items\" :key=\"item.id\" /></Grid>",
+      "tags": [
+        "layout",
+        "columns"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要栅格表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Image",
+      "slug": "image",
+      "title": "图片",
+      "category": "data-display",
+      "description": "展示图片、失败回退并提供大图预览。",
+      "props": {
+        "src": {
+          "type": "string",
+          "required": true,
+          "description": "图片地址。"
+        },
+        "alt": {
+          "type": "string",
+          "default": "''",
+          "description": "替代文本。"
+        },
+        "width": {
+          "type": "string | number",
+          "description": "宽度。"
+        },
+        "height": {
+          "type": "string | number",
+          "description": "高度。"
+        },
+        "fit": {
+          "type": "'contain' | 'cover' | 'fill' | 'none'",
+          "default": "'cover'",
+          "description": "适应方式。"
+        },
+        "preview": {
+          "type": "boolean",
+          "default": "true",
+          "description": "允许预览。"
+        },
+        "fallback": {
+          "type": "string",
+          "description": "失败回退地址。"
+        }
+      },
+      "example": "<Image src=\"/product.png\" alt=\"产品截图\" :width=\"320\" :height=\"180\" />",
+      "tags": [
+        "media",
+        "preview"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要图片表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "InputNumber",
+      "slug": "input-number",
+      "title": "数字输入框",
+      "category": "form",
+      "description": "精确输入或步进调整数值。",
+      "props": {
+        "modelValue": {
+          "type": "number",
+          "description": "受控值，支持 v-model。"
+        },
+        "min": {
+          "type": "number",
+          "description": "最小值。"
+        },
+        "max": {
+          "type": "number",
+          "description": "最大值。"
+        },
+        "step": {
+          "type": "number",
+          "default": "1",
+          "description": "步进。"
+        },
+        "precision": {
+          "type": "number",
+          "description": "小数位数。"
+        },
+        "controls": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示步进控制。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        },
+        "variant": {
+          "type": "'outline' | 'filled' | 'underlined' | 'borderless'",
+          "default": "'outline'",
+          "description": "边框与背景风格。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large' | 'full' | number",
+          "default": "'medium'",
+          "description": "圆角。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "320px",
+          "description": "控件宽度；在 Form 内默认占满表单项。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读状态，可聚焦但不可修改。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "输入提示。"
+        }
+      },
+      "events": {
+        "update:modelValue": "数值变化。",
+        "input": "输入时触发。",
+        "change": "提交或步进时触发。",
+        "focus": "获得焦点。",
+        "blur": "失去焦点。"
+      },
+      "example": "<InputNumber v-model=\"seats\" :min=\"1\" :max=\"100\" />",
+      "tags": [
+        "number",
+        "stepper"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要数字输入框表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "InputTag",
+      "slug": "input-tag",
+      "title": "标签输入",
+      "category": "form",
+      "description": "录入和管理一组短文本标签。",
+      "props": {
+        "modelValue": {
+          "type": "string[]",
+          "description": "受控值，支持 v-model。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "输入提示，由业务或国际化层提供。"
+        },
+        "maxTags": {
+          "type": "number",
+          "description": "最大标签数。"
+        },
+        "allowDuplicates": {
+          "type": "boolean",
+          "default": "false",
+          "description": "允许重复。"
+        },
+        "addOnBlur": {
+          "type": "boolean",
+          "default": "false",
+          "description": "失焦时提交。"
+        },
+        "delimiter": {
+          "type": "string",
+          "default": "','",
+          "description": "提交分隔符。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "控件高度。"
+        },
+        "variant": {
+          "type": "'outline' | 'filled' | 'underlined' | 'borderless'",
+          "default": "'outline'",
+          "description": "边框与背景风格。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large' | 'full' | number",
+          "default": "'medium'",
+          "description": "圆角。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "320px",
+          "description": "控件宽度；在 Form 内默认占满表单项。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        }
+      },
+      "events": {
+        "update:modelValue": "标签变化。",
+        "input": "草稿变化。",
+        "change": "标签提交。",
+        "remove": "移除标签。",
+        "focus": "获得焦点。",
+        "blur": "失去焦点。"
+      },
+      "example": "<InputTag v-model=\"skills\" placeholder=\"输入技能后按回车\" :max-tags=\"8\" />",
+      "tags": [
+        "tags",
+        "input"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要标签输入表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Link",
+      "slug": "link",
+      "title": "链接",
+      "category": "action",
+      "description": "导航到页面、资源或外部地址。",
+      "props": {
+        "href": {
+          "type": "string",
+          "default": "'#'",
+          "description": "目标地址。"
+        },
+        "target": {
+          "type": "string",
+          "description": "打开位置。"
+        },
+        "status": {
+          "type": "'default' | 'primary' | 'success' | 'warning' | 'danger'",
+          "default": "'primary'",
+          "description": "语义颜色。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        },
+        "underline": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示下划线。"
+        }
+      },
+      "events": {
+        "click": "点击可用链接。"
+      },
+      "slots": {
+        "default": "链接内容。"
+      },
+      "example": "<Link href=\"/guide/\" underline>阅读使用指南</Link>",
+      "tags": [
+        "anchor",
+        "navigation"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要链接表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "List",
+      "slug": "list",
+      "title": "列表",
+      "category": "data-display",
+      "description": "纵向展示同类内容、摘要和操作。",
+      "props": {
+        "data": {
+          "type": "ListItem[]",
+          "required": true,
+          "description": "列表数据。"
+        },
+        "bordered": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示外框。"
+        },
+        "split": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示分割线。"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "false",
+          "description": "加载态。"
+        },
+        "loadingText": {
+          "type": "string",
+          "description": "加载文案。"
+        },
+        "emptyText": {
+          "type": "string",
+          "description": "空状态，由业务或国际化层提供。"
+        }
+      },
+      "slots": {
+        "item": "自定义列表项。",
+        "loading": "加载状态。",
+        "empty": "空状态。"
+      },
+      "example": "<List :data=\"projects\" empty-text=\"暂无项目\" />",
+      "tags": [
+        "list",
+        "collection"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要列表表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Mention",
+      "slug": "mention",
+      "title": "提及",
+      "category": "form",
+      "description": "在文本输入中通过前缀提及人员或实体。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。"
+        },
+        "options": {
+          "type": "OptionItem[]",
+          "required": true,
+          "description": "可提及对象。"
+        },
+        "prefix": {
+          "type": "string",
+          "default": "'@'",
+          "description": "触发前缀。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "提示。"
+        }
+      },
+      "events": {
+        "update:modelValue": "文本变化。",
+        "change": "文本提交。",
+        "select": "选择提及对象。"
+      },
+      "example": "<Mention v-model=\"comment\" :options=\"members\" placeholder=\"输入 @ 提及成员\" />",
+      "tags": [
+        "mention",
+        "textarea"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要提及表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Menu",
+      "slug": "menu",
+      "title": "菜单",
+      "category": "navigation",
+      "description": "组织全局或局部导航入口。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。"
+        },
+        "items": {
+          "type": "MenuItem[]",
+          "required": true,
+          "description": "菜单项。"
+        },
+        "mode": {
+          "type": "'vertical' | 'horizontal'",
+          "default": "'vertical'",
+          "description": "方向。"
+        },
+        "collapsed": {
+          "type": "boolean",
+          "default": "false",
+          "description": "收起到图标宽度。"
+        }
+      },
+      "events": {
+        "update:modelValue": "当前菜单变化。",
+        "select": "选择菜单。"
+      },
+      "example": "<Menu v-model=\"route\" :items=\"navigation\" />",
+      "tags": [
+        "menu",
+        "navigation"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要菜单表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Notification",
+      "slug": "notification",
+      "title": "通知提醒",
+      "category": "feedback",
+      "description": "持续展示需要关注的异步事件结果。",
+      "props": {
+        "modelValue": {
+          "type": "boolean",
+          "description": "受控值，支持 v-model。"
+        },
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "标题。"
+        },
+        "description": {
+          "type": "string",
+          "description": "说明。"
+        },
+        "status": {
+          "type": "'info' | 'success' | 'warning' | 'danger'",
+          "default": "'info'",
+          "description": "状态。"
+        },
+        "closable": {
+          "type": "boolean",
+          "default": "true",
+          "description": "允许关闭。"
+        },
+        "placement": {
+          "type": "'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'",
+          "default": "'top-right'",
+          "description": "位置。"
+        }
+      },
+      "events": {
+        "update:modelValue": "显示状态变化。",
+        "close": "关闭时触发。",
+        "openChange": "显示状态变化。"
+      },
+      "example": "<Notification v-model=\"visible\" title=\"导出完成\" status=\"success\" description=\"文件已准备好。\" />",
+      "tags": [
+        "notification",
+        "feedback"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要通知提醒表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ],
+      "slots": {
+        "icon": "自定义状态图标。",
+        "title": "自定义标题。",
+        "default": "说明内容。",
+        "action": "附加操作。"
+      }
+    },
+    {
+      "name": "OverflowList",
+      "slug": "overflow-list",
+      "title": "溢出列表",
+      "category": "layout",
+      "description": "在有限空间中折叠超出数量的行内项目。",
+      "props": {
+        "items": {
+          "type": "string[]",
+          "required": true,
+          "description": "项目。"
+        },
+        "max": {
+          "type": "number",
+          "default": "4",
+          "description": "最大可见数。"
+        },
+        "collapseFrom": {
+          "type": "'start' | 'end'",
+          "default": "'end'",
+          "description": "折叠方向。"
+        }
+      },
+      "slots": {
+        "item": "自定义项目。",
+        "overflow": "自定义溢出标记。"
+      },
+      "example": "<OverflowList :items=\"tags\" :max=\"3\" />",
+      "tags": [
+        "overflow",
+        "responsive"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要溢出列表表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Popconfirm",
+      "slug": "popconfirm",
+      "title": "气泡确认框",
+      "category": "overlay",
+      "description": "在触发器附近确认轻量、可撤销风险操作。",
+      "props": {
+        "title": {
+          "type": "string",
+          "description": "标题，由业务层提供。"
+        },
+        "description": {
+          "type": "string",
+          "description": "补充说明。"
+        },
+        "okText": {
+          "type": "string",
+          "description": "确认按钮文案。"
+        },
+        "cancelText": {
+          "type": "string",
+          "description": "取消按钮文案。"
+        },
+        "processingText": {
+          "type": "string",
+          "description": "加载时文案。"
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "false",
+          "description": "确认处理中并禁用按钮。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        },
+        "danger": {
+          "type": "boolean",
+          "default": "false",
+          "description": "危险操作。"
+        },
+        "modelValue": {
+          "type": "boolean",
+          "description": "受控值，支持 v-model。具体类型见组件条目。"
+        },
+        "placement": {
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "description": "浮层首选方位。",
+          "default": "'bottom'"
+        }
+      },
+      "events": {
+        "confirm": "确认，载荷为 MouseEvent。",
+        "cancel": "取消，载荷为 MouseEvent。",
+        "openChange": "打开状态变化。",
+        "update:modelValue": "打开状态变化。"
+      },
+      "slots": {
+        "trigger": "触发元素。",
+        "title": "自定义标题。",
+        "description": "自定义说明。",
+        "ok": "确认内容。",
+        "cancel": "取消内容。",
+        "processing": "处理中内容。",
+        "icon": "自定义图标。"
+      },
+      "example": "<Popconfirm title=\"删除这条记录？\" ok-text=\"确认删除\" cancel-text=\"取消\" danger @confirm=\"remove\"><template #trigger><Button variant=\"danger\">删除</Button></template></Popconfirm>",
+      "tags": [
+        "confirm",
+        "overlay"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要气泡确认框表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Rate",
+      "slug": "rate",
+      "title": "评分",
+      "category": "form",
+      "description": "以星级快速表达主观评价。",
+      "props": {
+        "modelValue": {
+          "type": "number",
+          "description": "受控值，支持 v-model。"
+        },
+        "count": {
+          "type": "number",
+          "default": "5",
+          "description": "总星数。"
+        },
+        "allowHalf": {
+          "type": "boolean",
+          "default": "false",
+          "description": "允许半星。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        }
+      },
+      "events": {
+        "update:modelValue": "评分变化。",
+        "change": "评分提交。"
+      },
+      "example": "<Rate v-model=\"score\" />",
+      "tags": [
+        "rating",
+        "stars"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要评分表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Result",
+      "slug": "result",
+      "title": "结果页",
+      "category": "feedback",
+      "description": "总结完整任务的成功、失败或异常结果。",
+      "props": {
+        "status": {
+          "type": "'success' | 'warning' | 'error' | 'info' | '404' | '500'",
+          "default": "'info'",
+          "description": "结果状态。"
+        },
+        "title": {
+          "type": "string",
+          "description": "标题。"
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "说明。"
+        }
+      },
+      "slots": {
+        "icon": "自定义图标。",
+        "extra": "后续操作。"
+      },
+      "example": "<Result status=\"success\" title=\"提交成功\" subtitle=\"我们会在 1 个工作日内处理。\" />",
+      "tags": [
+        "result",
+        "feedback"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要结果页表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Space",
+      "slug": "space",
+      "title": "间距",
+      "category": "layout",
+      "description": "为一组相邻元素提供一致间距和排列。",
+      "props": {
+        "direction": {
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "方向。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "间距。"
+        },
+        "wrap": {
+          "type": "boolean",
+          "default": "false",
+          "description": "允许换行。"
+        },
+        "align": {
+          "type": "'start' | 'center' | 'end' | 'baseline'",
+          "default": "'center'",
+          "description": "对齐。"
+        }
+      },
+      "slots": {
+        "default": "排列内容。"
+      },
+      "example": "<Space wrap><Button>保存</Button><Button variant=\"outline\">取消</Button></Space>",
+      "tags": [
+        "gap",
+        "layout"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要间距表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Statistic",
+      "slug": "statistic",
+      "title": "统计数值",
+      "category": "data-display",
+      "description": "突出展示关键指标及其趋势。",
+      "props": {
+        "title": {
+          "type": "string",
+          "description": "指标名。"
+        },
+        "value": {
+          "type": "number | string",
+          "default": "0",
+          "description": "数值。"
+        },
+        "prefix": {
+          "type": "string",
+          "description": "前缀。"
+        },
+        "suffix": {
+          "type": "string",
+          "description": "后缀。"
+        },
+        "precision": {
+          "type": "number",
+          "description": "小数位。"
+        },
+        "trend": {
+          "type": "'up' | 'down'",
+          "description": "趋势。"
+        }
+      },
+      "example": "<Statistic title=\"月活跃用户\" :value=\"12840\" suffix=\"人\" trend=\"up\" />",
+      "tags": [
+        "metric",
+        "number"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要统计数值表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Steps",
+      "slug": "steps",
+      "title": "步骤条",
+      "category": "navigation",
+      "description": "明确多步骤任务的顺序、状态和当前进度。",
+      "props": {
+        "modelValue": {
+          "type": "number",
+          "description": "受控值，支持 v-model。"
+        },
+        "items": {
+          "type": "StepItem[]",
+          "required": true,
+          "description": "步骤。"
+        },
+        "direction": {
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "方向。"
+        },
+        "status": {
+          "type": "'wait' | 'process' | 'finish' | 'error'",
+          "default": "'process'",
+          "description": "当前状态。"
+        },
+        "changeable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "允许点击切换。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "统一尺寸。"
+        }
+      },
+      "events": {
+        "update:modelValue": "当前步骤变化。",
+        "change": "点击步骤，载荷为序号和条目。"
+      },
+      "example": "<Steps v-model=\"step\" :items=\"steps\" changeable />",
+      "tags": [
+        "wizard",
+        "progress"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要步骤条表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ],
+      "slots": {
+        "icon": "自定义步骤图标。",
+        "item": "自定义步骤内容。"
+      }
+    },
+    {
+      "name": "TimePicker",
+      "slug": "time-picker",
+      "title": "时间选择器",
+      "category": "form",
+      "description": "输入或选择符合范围约束的时间。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。"
+        },
+        "min": {
+          "type": "string",
+          "description": "最小时间。"
+        },
+        "max": {
+          "type": "string",
+          "description": "最大时间。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "控件高度。"
+        },
+        "variant": {
+          "type": "'outline' | 'filled' | 'underlined' | 'borderless'",
+          "default": "'outline'",
+          "description": "边框与背景风格。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large' | 'full' | number",
+          "default": "'medium'",
+          "description": "圆角。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "320px",
+          "description": "控件宽度；在 Form 内默认占满表单项。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读。"
+        }
+      },
+      "events": {
+        "update:modelValue": "时间变化。",
+        "change": "时间提交。",
+        "focus": "获得焦点。",
+        "blur": "失去焦点。"
+      },
+      "example": "<TimePicker v-model=\"meetingTime\" min=\"09:00\" max=\"18:00\" />",
+      "tags": [
+        "time",
+        "form"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要时间选择器表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Timeline",
+      "slug": "timeline",
+      "title": "时间轴",
+      "category": "data-display",
+      "description": "按时间顺序展示事件、状态和操作记录。",
+      "props": {
+        "items": {
+          "type": "TimelineItem[]",
+          "required": true,
+          "description": "事件项。"
+        },
+        "reverse": {
+          "type": "boolean",
+          "default": "false",
+          "description": "倒序。"
+        },
+        "mode": {
+          "type": "'left' | 'alternate'",
+          "default": "'left'",
+          "description": "布局。"
+        }
+      },
+      "slots": {
+        "item": "自定义事件。"
+      },
+      "example": "<Timeline :items=\"activities\" />",
+      "tags": [
+        "history",
+        "events"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要时间轴表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Transfer",
+      "slug": "transfer",
+      "title": "穿梭框",
+      "category": "form",
+      "description": "在两个集合之间批量移动和选择项目。",
+      "props": {
+        "modelValue": {
+          "type": "string[]",
+          "description": "受控值，支持 v-model。"
+        },
+        "data": {
+          "type": "TransferItem[]",
+          "required": true,
+          "description": "全部项目。"
+        },
+        "titles": {
+          "type": "[string, string]",
+          "description": "面板标题，由业务或国际化层提供。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        }
+      },
+      "events": {
+        "update:modelValue": "目标集合变化。",
+        "change": "移动完成。"
+      },
+      "example": "<Transfer v-model=\"members\" :data=\"people\" :titles=\"['候选成员', '已授权成员']\" />",
+      "tags": [
+        "transfer",
+        "multi-select"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要穿梭框表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Tree",
+      "slug": "tree",
+      "title": "树",
+      "category": "data-display",
+      "description": "展示和操作具有父子关系的数据。",
+      "props": {
+        "data": {
+          "type": "TreeOption[]",
+          "required": true,
+          "description": "树数据。"
+        },
+        "modelValue": {
+          "type": "string[]",
+          "description": "受控值，支持 v-model。"
+        },
+        "expandedKeys": {
+          "type": "string[]",
+          "description": "受控展开节点。"
+        },
+        "selectedKey": {
+          "type": "string",
+          "description": "当前选中节点。"
+        },
+        "checkable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示复选框。"
+        },
+        "defaultExpandAll": {
+          "type": "boolean",
+          "default": "false",
+          "description": "初始全部展开，后续仍可收起。"
+        },
+        "blockNode": {
+          "type": "boolean",
+          "default": "true",
+          "description": "节点占满行。"
+        },
+        "showLine": {
+          "type": "boolean",
+          "default": "false",
+          "description": "显示层级连线。"
+        }
+      },
+      "events": {
+        "update:modelValue": "勾选变化。",
+        "update:expandedKeys": "展开节点变化。",
+        "select": "选择节点。",
+        "check": "勾选节点。",
+        "expand": "展开或收起。"
+      },
+      "example": "<Tree v-model=\"checkedKeys\" :data=\"departments\" checkable default-expand-all show-line />",
+      "tags": [
+        "tree",
+        "hierarchy"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要树表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "TreeSelect",
+      "slug": "tree-select",
+      "title": "树选择",
+      "category": "form",
+      "description": "在下拉控件中从树形数据选择节点。",
+      "props": {
+        "modelValue": {
+          "type": "string",
+          "description": "受控值，支持 v-model。"
+        },
+        "data": {
+          "type": "TreeOption[]",
+          "required": true,
+          "description": "树数据。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "提示，由业务或国际化层提供。"
+        },
+        "searchable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "可搜索。"
+        },
+        "clearable": {
+          "type": "boolean",
+          "default": "false",
+          "description": "可清空。"
+        },
+        "readonly": {
+          "type": "boolean",
+          "default": "false",
+          "description": "只读。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "控件高度。"
+        },
+        "variant": {
+          "type": "'outline' | 'filled' | 'underlined' | 'borderless'",
+          "default": "'outline'",
+          "description": "边框与背景风格。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large' | 'full' | number",
+          "default": "'medium'",
+          "description": "圆角。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "320px",
+          "description": "控件宽度；在 Form 内默认占满表单项。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        }
+      },
+      "events": {
+        "update:modelValue": "节点变化。",
+        "change": "选择变化。",
+        "clear": "清空。",
+        "search": "搜索值变化。",
+        "openChange": "面板开合。"
+      },
+      "slots": {
+        "option": "自定义节点。"
+      },
+      "example": "<TreeSelect v-model=\"department\" :data=\"departments\" placeholder=\"选择部门\" searchable clearable />",
+      "tags": [
+        "tree",
+        "select"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要树选择表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Typography",
+      "slug": "typography",
+      "title": "排版",
+      "category": "data-display",
+      "description": "提供一致的标题、正文、辅助文本和代码语义。",
+      "props": {
+        "as": {
+          "type": "string",
+          "default": "'p'",
+          "description": "渲染标签。"
+        },
+        "type": {
+          "type": "'primary' | 'secondary' | 'success' | 'warning' | 'danger'",
+          "default": "'primary'",
+          "description": "语义颜色。"
+        },
+        "heading": {
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "description": "标题级别。"
+        },
+        "bold": {
+          "type": "boolean",
+          "default": "false",
+          "description": "加粗。"
+        },
+        "code": {
+          "type": "boolean",
+          "default": "false",
+          "description": "代码样式。"
+        },
+        "ellipsis": {
+          "type": "boolean",
+          "default": "false",
+          "description": "单行省略。"
+        }
+      },
+      "slots": {
+        "default": "文本。"
+      },
+      "example": "<Typography :heading=\"2\">账户概览</Typography>",
+      "tags": [
+        "text",
+        "heading"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要排版表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Upload",
+      "slug": "upload",
+      "title": "上传",
+      "category": "form",
+      "description": "选择或拖拽本地文件并校验基本约束。",
+      "props": {
+        "type": {
+          "type": "'button' | 'dropzone' | 'picture-card'",
+          "default": "'button'",
+          "description": "上传触发形态。"
+        },
+        "accept": {
+          "type": "string",
+          "description": "允许的文件类型。"
+        },
+        "multiple": {
+          "type": "boolean",
+          "default": "false",
+          "description": "多选。"
+        },
+        "maxSize": {
+          "type": "number",
+          "description": "单文件最大字节数。"
+        },
+        "limit": {
+          "type": "number",
+          "description": "文件数量上限。"
+        },
+        "buttonText": {
+          "type": "string",
+          "description": "触发文案，由业务或国际化层提供。"
+        },
+        "tip": {
+          "type": "string",
+          "description": "辅助文案。"
+        },
+        "showFileList": {
+          "type": "boolean",
+          "default": "true",
+          "description": "显示文件列表。"
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "'medium'",
+          "description": "控件高度。"
+        },
+        "variant": {
+          "type": "'outline' | 'filled' | 'underlined' | 'borderless'",
+          "default": "'outline'",
+          "description": "边框与背景风格。"
+        },
+        "radius": {
+          "type": "'none' | 'small' | 'medium' | 'large' | 'full' | number",
+          "default": "'medium'",
+          "description": "圆角。"
+        },
+        "width": {
+          "type": "string | number",
+          "default": "320px",
+          "description": "控件宽度；在 Form 内默认占满表单项。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "禁用交互。"
+        }
+      },
+      "events": {
+        "change": "文件通过校验。",
+        "reject": "文件未通过校验。",
+        "exceed": "超过数量上限。",
+        "remove": "移除文件。",
+        "preview": "预览文件。"
+      },
+      "slots": {
+        "trigger": "自定义触发内容。",
+        "icon": "自定义图标。",
+        "file": "自定义文件项。"
+      },
+      "example": "<Upload type=\"dropzone\" accept=\"image/*\" button-text=\"上传图片\" tip=\"PNG/JPG，不超过 5 MB\" @change=\"uploadFiles\" />",
+      "tags": [
+        "file",
+        "upload"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要上传表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    },
+    {
+      "name": "Watermark",
+      "slug": "watermark",
+      "title": "水印",
+      "category": "data-display",
+      "description": "在敏感内容上重复覆盖文字或图片标识。",
+      "props": {
+        "content": {
+          "type": "string",
+          "description": "水印文字，由业务层提供。"
+        },
+        "image": {
+          "type": "string",
+          "description": "水印图片。"
+        },
+        "gap": {
+          "type": "number",
+          "default": "120",
+          "description": "平铺间距。"
+        },
+        "rotate": {
+          "type": "number",
+          "default": "-18",
+          "description": "旋转角度。"
+        },
+        "fontSize": {
+          "type": "number",
+          "default": "14",
+          "description": "文字尺寸。"
+        },
+        "color": {
+          "type": "string",
+          "default": "'#18181b'",
+          "description": "文字颜色。"
+        },
+        "opacity": {
+          "type": "number",
+          "default": ".12",
+          "description": "透明度。"
+        },
+        "zIndex": {
+          "type": "number",
+          "default": "9",
+          "description": "覆盖层级。"
+        }
+      },
+      "slots": {
+        "default": "受保护内容。"
+      },
+      "example": "<Watermark content=\"内部资料\"><Card>客户经营数据</Card></Watermark>",
+      "tags": [
+        "security",
+        "overlay"
+      ],
+      "status": "stable",
+      "since": "0.3.0",
+      "usage": {
+        "recommended": [
+          "需要水印表达其标准语义时",
+          "希望交互、状态和视觉保持全局一致时"
+        ],
+        "avoid": [
+          "已有更精确的业务组件可以表达领域语义时",
+          "仅为视觉效果而滥用组件语义"
+        ]
+      },
+      "accessibility": [
+        "保留原生语义和键盘可达性。",
+        "状态变化不只依赖颜色，并提供可读文本。"
+      ]
+    }
+  ]
+}

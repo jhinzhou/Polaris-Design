@@ -1,0 +1,18 @@
+# Polaris Design
+
+Polaris Design is an AI-friendly Vue 3 component library.
+
+## Canonical resources
+- Component catalog: /components/
+- English documentation: /en/
+- Machine-readable base component manifest: /ai/base-components.json
+- AI usage guide: /ai/
+
+## Rules
+1. Import components from @polaris/ui.
+2. Use v-model; public form controls use modelValue/update:modelValue.
+3. Overlays use openChange and placement; dismissible content uses closable and close.
+4. Prefer documented variants and tokens over internal CSS overrides.
+5. Read recommended and avoid usage rules before selecting a component.
+6. Business components are a separate layer and should encode domain meaning.
+7. Configure built-in component copy with ConfigProvider and zhCN/enUS; keep business copy in the application i18n layer.
